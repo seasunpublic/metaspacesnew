@@ -90,7 +90,7 @@ export function ConfigurationStep({ input, dispatch, error }: StepProps) {
         {(Object.keys(PRICING.configurations) as ConfigurationId[]).map((id) => {
           const c = PRICING.configurations[id];
           return (
-            <Option key={id} type="radio" name="configuration" value={id} checked={input.configuration === id} onChange={() => dispatch({ type: 'setConfiguration', value: id })} sub={`~${c.typicalArea.toLocaleString('en-IN')} sq ft`} className="min-h-[56px]">
+            <Option key={id} type="radio" name="configuration" value={id} checked={input.configuration === id} onChange={() => dispatch({ type: 'setConfiguration', value: id })} className="min-h-[48px]">
               {c.label.replace('BHK', ' BHK')}
             </Option>
           );
