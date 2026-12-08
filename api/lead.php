@@ -76,6 +76,8 @@ $lead = [
     'service' => $str('service', 40),
     'contactTime' => $str('contactTime', 40),
     'message' => $str('message', 1000),
+    'possession' => $str('possession', 40),
+    'whatsapp' => (($data['whatsapp'] ?? false) === true) ? 'Yes' : 'No',
     'formType' => $str('formType', 20),
     'source' => $str('source', 80),
     'page' => $str('page', 200),
@@ -90,7 +92,9 @@ if (mb_strlen($lead['location']) < 2) $errors['location'] = ['Choose your projec
 if (($data['consent'] ?? false) !== true) $errors['consent'] = ['Please agree so we can contact you'];
 if (!in_array($lead['formType'], ['consultation', 'contact', 'service', 'estimate'], true)) $errors['formType'] = ['Invalid form'];
 if (!preg_match('/^[a-zA-Z0-9-]{16,64}$/', $lead['idempotencyKey'])) $errors['idempotencyKey'] = ['Invalid request'];
-if ($lead['formType'] === 'estimate' && $lead['email'] === '') $errors['email'] = ['Enter your email so we can send your estimate'];
+$possessionOptions = ['', 'Already in possession', '0–3 months', '3–6 months', 'More than 6 months'];
+if (!in_array($lead['possession'], $possessionOptions, true)) $errors['possession'] = ['Tell us when you get possession'];
+if ($lead['formType'] === 'estimate' && $lead['possession'] === '') $errors['possession'] = ['Tell us when you get possession'];
 if ($errors) {
     respond(422, ['ok' => false, 'error' => 'Please check the highlighted fields', 'fields' => $errors]);
 }
@@ -146,13 +150,14 @@ $stored = false;
 $csv = $dir . '/leads.csv';
 $isNew = !is_file($csv);
 if ($fh = @fopen($csv, 'a')) {
-    if ($isNew) fputcsv($fh, ['Received', 'Form', 'Source', 'Page', 'Name', 'Phone', 'Email', 'Location', 'Property', 'BHK', 'Service', 'Contact time', 'Message', 'Estimate min', 'Estimate max', 'Estimate summary', 'Attribution', 'ID']);
+    if ($isNew) fputcsv($fh, ['Received', 'Form', 'Source', 'Page', 'Name', 'Phone', 'Email', 'Location', 'Property', 'BHK', 'Service', 'Contact time', 'Message', 'Estimate min', 'Estimate max', 'Estimate summary', 'Attribution', 'ID', 'Possession', 'WhatsApp updates']);
     // Prefix cells that start with formula characters so spreadsheets don't execute them.
     $safe = fn($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : $v;
     $stored = fputcsv($fh, array_map($safe, [
         $record['receivedAt'], $lead['formType'], $lead['source'], $lead['page'], $lead['name'], $lead['phone'], $lead['email'],
         $lead['location'], $lead['propertyType'], $lead['configuration'], $lead['service'], $lead['contactTime'], $lead['message'],
         $estimate['min'] ?? '', $estimate['max'] ?? '', $estimate['summary'] ?? '', http_build_query($utm), $lead['idempotencyKey'],
+        $lead['possession'], $lead['whatsapp'],
     ])) !== false;
     fclose($fh);
 }
@@ -173,6 +178,8 @@ $lines = [
     'Phone: ' . $lead['phone'],
     'Email: ' . ($lead['email'] ?: '-'),
     'Location: ' . $lead['location'],
+    'Possession: ' . ($lead['possession'] ?: '-'),
+    'WhatsApp updates: ' . $lead['whatsapp'],
     'Property: ' . (trim($lead['propertyType'] . ' ' . $lead['configuration']) ?: '-'),
     'Service: ' . ($lead['service'] ?: '-'),
     'Preferred contact time: ' . ($lead['contactTime'] ?: '-'),
@@ -218,7 +225,7 @@ if (!$stored && !$mailed && !$forwarded) {
 
 // Email the estimate to the customer (only once the lead itself is safe).
 $customerEmailed = false;
-if ($customerEstimate && !empty($config['send_customer_estimate'])) {
+if ($customerEstimate && $lead['email'] !== '' && !empty($config['send_customer_estimate'])) {
     $customerEmailed = ms_send_estimate_email($lead['email'], $lead['name'], $customerEstimate, $config);
     if (!$customerEmailed) error_log('[metaspaces-lead] customer estimate email failed for ' . $lead['idempotencyKey']);
 }
