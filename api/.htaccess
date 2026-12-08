@@ -1,0 +1,5 @@
+# Only lead.php is reachable in this folder.
+<FilesMatch "^(config|config\.sample|estimate-email)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

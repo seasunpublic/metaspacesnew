@@ -1,0 +1,45 @@
+{
+  "version": "2026-11-sample",
+  "isSample": true,
+  "roundTo": 5000,
+  "baseLabel": "Design, site services & project management",
+  "propertyTypes": {
+    "apartment": "Apartment",
+    "independent": "Independent House",
+    "villa": "Villa"
+  },
+  "configurations": {
+    "1bhk": "1BHK",
+    "2bhk": "2BHK",
+    "3bhk": "3BHK",
+    "4bhk": "4BHK",
+    "4bhk-plus": "4BHK+"
+  },
+  "finishes": {
+    "essential": "Essential",
+    "premium": "Premium",
+    "luxury": "Luxury"
+  },
+  "spaces": {
+    "kitchen": "Modular Kitchen",
+    "living": "Living Room",
+    "masterBedroom": "Master Bedroom",
+    "kidsBedroom": "Kids' Bedroom",
+    "additionalBedroom": "Additional Bedroom",
+    "wardrobes": "Wardrobes",
+    "tvUnit": "TV Unit",
+    "falseCeiling": "False Ceiling",
+    "poojaUnit": "Pooja Unit",
+    "studyArea": "Study Area",
+    "dining": "Dining Area",
+    "completeHome": "Complete Home Interiors"
+  },
+  "features": {
+    "customFurniture": "Custom Furniture",
+    "premiumLighting": "Premium Lighting",
+    "additionalStorage": "Additional Storage",
+    "wallPanelling": "Wall Panelling",
+    "decorativeElements": "Decorative Elements",
+    "turnkeyExecution": "Turnkey Execution"
+  }
+}
