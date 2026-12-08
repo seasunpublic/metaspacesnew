@@ -49,7 +49,7 @@ export default function EstimatorPage() {
         ]}
       />
 
-      <section className="shell pb-12 pt-4 md:pt-7" aria-label="Interior Price Estimator">
+      <section className="shell pb-12 pt-4 md:pt-6" aria-label="Interior Price Estimator">
         <div className="mx-auto max-w-[1000px]">
           <div className="text-center">
             <h1 className="font-display text-[clamp(1.35rem,1.1rem+1.1vw,1.9rem)] font-semibold leading-tight">
