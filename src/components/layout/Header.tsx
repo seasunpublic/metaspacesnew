@@ -66,7 +66,7 @@ export function Header() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              Price Estimator
+              Get Free Estimate
             </Link>
             <a href={telUrl} data-placement="header" className="hidden items-center gap-2 px-2 text-[14px] font-semibold text-ink hover:text-accent-ink md:inline-flex xl:hidden 2xl:inline-flex" aria-label={`Call ${SITE.phoneDisplay}`}>
               <Phone className="h-4 w-4" aria-hidden />

@@ -100,7 +100,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
               </ul>
               <Link to={ESTIMATOR_PATH} className="mt-8 flex items-center justify-between rounded-[4px] border border-line bg-sand px-5 py-4">
                 <span>
-                  <span className="label-accent block">Interior Price Estimator</span>
+                  <span className="label-accent block">Get Free Estimate</span>
                   <span className="mt-1 block font-display text-2xl leading-tight">Calculate your interior budget</span>
                 </span>
                 <span aria-hidden className="text-2xl text-accent">→</span>
