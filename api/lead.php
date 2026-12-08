@@ -77,7 +77,7 @@ $lead = [
     'contactTime' => $str('contactTime', 40),
     'message' => $str('message', 1000),
     'possession' => $str('possession', 40),
-    'whatsapp' => (($data['whatsapp'] ?? false) === true) ? 'Yes' : 'No',
+    'whatsapp' => array_key_exists('whatsapp', $data) ? (($data['whatsapp'] === true) ? 'Yes' : 'No') : '',
     'formType' => $str('formType', 20),
     'source' => $str('source', 80),
     'page' => $str('page', 200),
@@ -93,8 +93,8 @@ if (($data['consent'] ?? false) !== true) $errors['consent'] = ['Please agree so
 if (!in_array($lead['formType'], ['consultation', 'contact', 'service', 'estimate'], true)) $errors['formType'] = ['Invalid form'];
 if (!preg_match('/^[a-zA-Z0-9-]{16,64}$/', $lead['idempotencyKey'])) $errors['idempotencyKey'] = ['Invalid request'];
 $possessionOptions = ['', 'Already in possession', '0–3 months', '3–6 months', 'More than 6 months'];
-if (!in_array($lead['possession'], $possessionOptions, true)) $errors['possession'] = ['Tell us when you get possession'];
-if ($lead['formType'] === 'estimate' && $lead['possession'] === '') $errors['possession'] = ['Tell us when you get possession'];
+if (!in_array($lead['possession'], $possessionOptions, true)) $errors['possession'] = ['Tell us how soon you need to start'];
+if ($lead['formType'] === 'estimate' && $lead['possession'] === '') $errors['possession'] = ['Tell us how soon you need to start'];
 if ($errors) {
     respond(422, ['ok' => false, 'error' => 'Please check the highlighted fields', 'fields' => $errors]);
 }
@@ -150,7 +150,7 @@ $stored = false;
 $csv = $dir . '/leads.csv';
 $isNew = !is_file($csv);
 if ($fh = @fopen($csv, 'a')) {
-    if ($isNew) fputcsv($fh, ['Received', 'Form', 'Source', 'Page', 'Name', 'Phone', 'Email', 'Location', 'Property', 'BHK', 'Service', 'Contact time', 'Message', 'Estimate min', 'Estimate max', 'Estimate summary', 'Attribution', 'ID', 'Possession', 'WhatsApp updates']);
+    if ($isNew) fputcsv($fh, ['Received', 'Form', 'Source', 'Page', 'Name', 'Phone', 'Email', 'Location', 'Property', 'BHK', 'Service', 'Contact time', 'Message', 'Estimate min', 'Estimate max', 'Estimate summary', 'Attribution', 'ID', 'Start / property status', 'WhatsApp updates']);
     // Prefix cells that start with formula characters so spreadsheets don't execute them.
     $safe = fn($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : $v;
     $stored = fputcsv($fh, array_map($safe, [
@@ -178,8 +178,7 @@ $lines = [
     'Phone: ' . $lead['phone'],
     'Email: ' . ($lead['email'] ?: '-'),
     'Location: ' . $lead['location'],
-    'Possession: ' . ($lead['possession'] ?: '-'),
-    'WhatsApp updates: ' . $lead['whatsapp'],
+    'Start / property status: ' . ($lead['possession'] ?: '-'),
     'Property: ' . (trim($lead['propertyType'] . ' ' . $lead['configuration']) ?: '-'),
     'Service: ' . ($lead['service'] ?: '-'),
     'Preferred contact time: ' . ($lead['contactTime'] ?: '-'),
@@ -187,6 +186,7 @@ $lines = [
     '',
     'Form: ' . $lead['formType'] . ' · Source: ' . $lead['source'] . ' · Page: ' . $lead['page'],
 ];
+if ($lead['whatsapp'] !== '') array_splice($lines, 7, 0, ['WhatsApp updates: ' . $lead['whatsapp']]);
 if ($estimate) { $lines[] = ''; $lines[] = $estimate['summary']; }
 if ($utm) { $lines[] = ''; $lines[] = 'Attribution: ' . http_build_query($utm, '', ', '); }
 $body = implode("\n", $lines);
