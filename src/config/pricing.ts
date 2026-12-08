@@ -83,8 +83,8 @@ export const PRICING = {
    * Top tier above Luxury for larger budgets. Not calculated: shown as a starting price
    * (client-confirmed, Dec 2026) and handled as a designer-led consultation.
    */
-  signature: {
-    label: 'Signature',
+  elite: {
+    label: 'Elite Interiors',
     from: 2200000,
     description: 'For larger budgets and fully bespoke homes — designer-led, and priced on your design.',
   },

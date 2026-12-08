@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CalendarCheck, Loader2, MailCheck, Phone, RotateCcw } from 'lucide-react';
 import { PRICING, type FinishId } from '../../config/pricing';
 import { packageSplits, type EstimateResult, type EstimatorInput } from '../../utils/estimator';
-import { IncludedBar, PackageCards, SignatureStrip } from './PackageCards';
+import { IncludedBar, PackageCards, EliteBanner } from './PackageCards';
 import { POSSESSION_OPTIONS } from '../../services/leadSchema';
 import { estimateDetails, estimateSummary, estimateWhatsappMessage } from '../../utils/estimateSummary';
 import { telUrl, whatsappUrl } from '../../services/whatsapp';
@@ -103,7 +103,7 @@ export function EstimateResults({ input, result, contact, onEdit, onChooseFinish
       )}
 
       <div className="order-last mt-2">
-        <SignatureStrip input={input} />
+        <EliteBanner input={input} />
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
