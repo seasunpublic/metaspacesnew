@@ -79,6 +79,16 @@ export const PRICING = {
     luxury: { label: 'Luxury', multiplier: 2.1, description: 'Designer finishes and profiles, veneers and lacquered glass, premium fittings and bespoke detailing.' },
   } satisfies Record<FinishId, { label: string; multiplier: number; description: string }>,
 
+  /**
+   * Top tier above Luxury for larger budgets. Not calculated: shown as a starting price
+   * (client-confirmed, Dec 2026) and handled as a designer-led consultation.
+   */
+  signature: {
+    label: 'Signature',
+    from: 2200000,
+    description: 'For larger budgets and fully bespoke homes — designer-led, and priced on your design.',
+  },
+
   spaces: {
     kitchen: { label: 'Modular Kitchen', description: 'Base, wall and tall units with countertop', range: [150000, 220000], quantity: 'one', scalesWithKitchen: true },
     living: { label: 'Living Room', description: 'Seating wall, shelving and decor joinery', range: [40000, 80000], quantity: 'one', scalesWithArea: true },

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Pencil } from 'lucide-react';
+import { ArrowRight, ChevronDown, Crown, Pencil } from 'lucide-react';
+import { whatsappUrl } from '../../services/whatsapp';
+import { track } from '../../services/analytics';
 import { PRICING, type FinishId } from '../../config/pricing';
 import type { EstimatorInput, PackageSplit } from '../../utils/estimator';
 import { formatLakh } from '../../utils/format';
@@ -84,15 +86,6 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
 
             {split && (
               <>
-                <button
-                  type="button"
-                  onClick={() => setOpen(expanded ? null : id)}
-                  aria-expanded={expanded}
-                  aria-controls={`pkg-${id}-details`}
-                  className="mt-2.5 inline-flex items-center gap-1 self-start text-[13px] font-semibold text-accent-ink hover:underline"
-                >
-                  View details <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} aria-hidden />
-                </button>
                 {expanded && (
                   <ul id={`pkg-${id}-details`} className="mt-3 space-y-1.5 border-t border-line pt-3 text-[13px]">
                     {split.result.lines.filter((l) => l.max > 0).map((l) => (
@@ -104,14 +97,23 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
                     <li className="pt-1 text-[12px] text-muted">{f.description}</li>
                   </ul>
                 )}
-                <div className="mt-auto pt-3">
+                <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(expanded ? null : id)}
+                    aria-expanded={expanded}
+                    aria-controls={`pkg-${id}-details`}
+                    className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-accent-ink hover:underline"
+                  >
+                    {expanded ? 'Hide details' : 'View details'} <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} aria-hidden />
+                  </button>
                   {chosen ? (
-                    <p className="flex h-9 items-center justify-center rounded-[6px] bg-accent-soft/50 text-[13.5px] font-semibold text-accent-ink">Your selected finish</p>
+                    <p className="flex h-9 items-center rounded-[6px] bg-accent-soft/50 px-3 text-[13px] font-semibold text-accent-ink">Selected</p>
                   ) : (
                     <button
                       type="button"
                       onClick={() => onChoose?.(id)}
-                      className="flex h-9 w-full items-center justify-center rounded-[6px] border border-accent text-[13.5px] font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-white"
+                      className="flex h-9 items-center justify-center rounded-[6px] border border-accent px-3.5 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-white"
                     >
                       Choose {f.label}
                     </button>
@@ -145,6 +147,38 @@ export function IncludedBar({ input, onEdit }: { input: EstimatorInput; onEdit?:
           <Pencil className="h-3.5 w-3.5" aria-hidden /> Edit
         </button>
       )}
+    </div>
+  );
+}
+
+/** "Metaspaces Signature" strip under the three packages: the top tier, shown as a starting price. */
+export function SignatureStrip({ input }: { input: EstimatorInput }) {
+  const sig = PRICING.signature;
+  const home = [input.configuration && PRICING.configurations[input.configuration].label, input.propertyType && PRICING.propertyTypes[input.propertyType].label.toLowerCase()].filter(Boolean).join(' ');
+  const message = `Hi Metaspaces, I used the Interior Price Estimator and I'm interested in Metaspaces ${sig.label} (${formatLakh(sig.from)} onwards)${home ? ` for my ${home}` : ''}. Could we discuss?`;
+  return (
+    <div className="flex flex-col gap-3 rounded-[10px] bg-umber px-5 py-3.5 text-canvas sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+      <div className="flex items-center gap-3.5">
+        <span aria-hidden className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white sm:flex">
+          <Crown className="h-5 w-5" strokeWidth={1.6} />
+        </span>
+        <p className="text-[13.5px] leading-snug text-canvas/80">
+          <span className="block text-[15px] font-bold text-canvas">
+            Looking for more? Metaspaces {sig.label} <span className="text-accent-soft">· {formatLakh(sig.from)} onwards</span>
+          </span>
+          {sig.description}
+        </p>
+      </div>
+      <a
+        href={whatsappUrl(message)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-placement="estimator-signature"
+        onClick={() => track('signature_enquiry_click', { configuration: input.configuration, property: input.propertyType })}
+        className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[6px] bg-canvas px-5 text-[14px] font-bold text-umber transition-colors hover:bg-accent-soft"
+      >
+        Enquire about {sig.label} <ArrowRight className="h-4 w-4" aria-hidden />
+      </a>
     </div>
   );
 }

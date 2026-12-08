@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CalendarCheck, Loader2, MailCheck, Phone, RotateCcw } from 'lucide-react';
 import { PRICING, type FinishId } from '../../config/pricing';
 import { packageSplits, type EstimateResult, type EstimatorInput } from '../../utils/estimator';
-import { IncludedBar, PackageCards } from './PackageCards';
+import { IncludedBar, PackageCards, SignatureStrip } from './PackageCards';
 import { POSSESSION_OPTIONS } from '../../services/leadSchema';
 import { estimateDetails, estimateSummary, estimateWhatsappMessage } from '../../utils/estimateSummary';
 import { telUrl, whatsappUrl } from '../../services/whatsapp';
@@ -83,8 +83,8 @@ export function EstimateResults({ input, result, contact, onEdit, onChooseFinish
           : `Thanks, ${first}. We've also emailed this estimate to ${contact.email}.`;
 
   return (
-    <div className="space-y-4">
-      <div role="status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[8px] bg-sand/70 px-4 py-2.5 text-[13.5px]">
+    <div className="flex flex-col gap-3">
+      <div role="status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[8px] bg-sand/70 px-4 py-2 text-[13.5px]">
         <p className="flex items-center gap-2"><MailCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden />{status}</p>
         {isStale && ENV.formsLive && !!contact.email && (
           <button type="button" onClick={resend} disabled={resendState === 'sending'} className="inline-flex items-center gap-1.5 text-[13px] font-bold text-accent-ink hover:underline">
@@ -101,6 +101,10 @@ export function EstimateResults({ input, result, contact, onEdit, onChooseFinish
           <PackageCards input={input} splits={splits} onChoose={onChooseFinish} />
         </section>
       )}
+
+      <div className="order-last md:order-none">
+        <SignatureStrip input={input} />
+      </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
         <a href={telUrl} data-placement="estimator-results" className={`${cta} col-span-2 bg-accent text-white hover:bg-accent-ink`}>
