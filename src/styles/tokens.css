@@ -10,8 +10,8 @@
  *   brief accent    #A76543 → 4.2:1   → kept for fills/large text; --c-accent-ink #8A4E33 for small text
  */
 :root {
-  --c-canvas: #f6f7fa;
-  --c-sand: #eceff6;
+  --c-canvas: #f7f5f0;
+  --c-sand: #eeeae2;
   --c-ink: #141b33;
   --c-muted: #5a6178;
   --c-muted-brief: #6b7186;
@@ -28,8 +28,8 @@
   --rgb-gold-ink: 222 176 0;
 
   /* RGB channels so Tailwind opacity modifiers work (e.g. text-canvas/70) */
-  --rgb-canvas: 246 247 250;
-  --rgb-sand: 236 239 246;
+  --rgb-canvas: 247 245 240;
+  --rgb-sand: 238 234 226;
   --rgb-ink: 20 27 51;
   --rgb-muted: 90 97 120;
   --rgb-accent: 31 47 107;

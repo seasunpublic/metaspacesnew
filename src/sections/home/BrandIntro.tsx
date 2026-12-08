@@ -40,7 +40,7 @@ export function BrandIntro() {
           <RevealImage className="crop-marks ml-auto w-[88%]">
             <Picture image="hero-kitchen" alt="Grey and oak modular kitchen with an island cooktop and open shelving by Metaspaces" sizes="(min-width: 1024px) 44vw, 88vw" ratio="4 / 5" />
           </RevealImage>
-          <Reveal delay={0.2} className="absolute -bottom-8 left-0 w-[52%] border-[10px] border-canvas shadow-soft md:w-[44%]">
+          <Reveal delay={0.2} className="absolute -bottom-8 left-0 w-[52%] rounded-[20px] border-[10px] border-canvas bg-canvas shadow-soft md:w-[44%] [&_picture]:rounded-[10px] [&>div]:rounded-[10px]">
             <Picture image="kitchen-sage-lshape" alt="Sage green L-shaped modular kitchen with black countertop" sizes="(min-width: 1024px) 22vw, 50vw" ratio="1 / 1" />
           </Reveal>
         </div>
