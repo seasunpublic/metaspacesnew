@@ -11,6 +11,7 @@ export const CONTACT_TIMES = ['Morning (10 AM – 1 PM)', 'Afternoon (1 PM – 4
 export const PROPERTY_OPTIONS = ['Apartment', 'Independent House', 'Villa'] as const;
 export const CONFIG_OPTIONS = ['1BHK', '2BHK', '3BHK', '4BHK', '4BHK+'] as const;
 export const SERVICE_OPTIONS = ['Full Home Interiors', 'Modular Kitchen', 'Wardrobes', 'Living Room', 'Bedroom', 'Other'] as const;
+export const POSSESSION_OPTIONS = ['Already in possession', '0–3 months', '3–6 months', 'More than 6 months'] as const;
 
 const trimmed = (max: number) => z.string().trim().max(max);
 
@@ -27,6 +28,9 @@ export const leadFieldsSchema = z.object({
   service: z.union([z.literal(''), z.enum(SERVICE_OPTIONS)]).optional(),
   contactTime: z.union([z.literal(''), z.enum(CONTACT_TIMES)]).optional(),
   message: trimmed(1000).optional(),
+  possession: z.union([z.literal(''), z.enum(POSSESSION_OPTIONS)]).optional(),
+  /** Visitor's WhatsApp updates opt-in (estimator form). */
+  whatsapp: z.boolean().optional(),
   consent: z.literal(true, { errorMap: () => ({ message: 'Please agree so we can contact you' }) }),
 });
 
@@ -35,9 +39,15 @@ export type LeadFields = z.infer<typeof leadFieldsSchema>;
 export const FORM_TYPES = ['consultation', 'contact', 'service', 'estimate'] as const;
 export type FormType = (typeof FORM_TYPES)[number];
 
-/** Contact form shown before the estimate is revealed — email is required so we can send the estimate. */
+/**
+ * "You're just one step away" form shown before the estimate is revealed: name, mobile,
+ * possession timeline and locality are required; email is optional (when given, the
+ * room-by-room estimate is emailed too).
+ */
 export const estimateGateSchema = leadFieldsSchema.extend({
-  email: z.string().trim().min(1, 'Enter your email so we can send your estimate').email('Enter a valid email address').max(120),
+  location: trimmed(80).min(2, 'Choose your property locality'),
+  possession: z.enum(POSSESSION_OPTIONS, { errorMap: () => ({ message: 'Tell us when you get possession' }) }),
+  whatsapp: z.boolean(),
 });
 export type EstimateGateFields = z.infer<typeof estimateGateSchema>;
 
@@ -76,8 +86,6 @@ export const leadPayloadSchema = leadFieldsSchema.extend({
     })
     .optional(),
   utm: z.record(z.string().max(120)).optional(),
-}).superRefine((v, ctx) => {
-  if (v.formType === 'estimate' && !v.email) ctx.addIssue({ code: 'custom', path: ['email'], message: 'Enter your email so we can send your estimate' });
 });
 
 export type LeadPayload = z.infer<typeof leadPayloadSchema>;

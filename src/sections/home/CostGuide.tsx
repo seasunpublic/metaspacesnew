@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, CookingPot, Home, LampCeiling, Layers, Ruler, Shirt, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, CookingPot, Home, LampCeiling, Layers, Ruler, Shirt } from 'lucide-react';
 import { getService } from '../../data/services';
 import { SITE } from '../../config/site';
-import { ESTIMATOR_PATH } from '../../data/navigation';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { Reveal } from '../../components/ui/Reveal';
-import { ButtonLink } from '../../components/ui/Button';
+import { EstimateStartCards } from '../../components/estimator/EstimateStartCards';
 import { cn } from '../../utils/cn';
 
 /** Published packages — read from the same data as the service pages, so prices never drift. */
@@ -107,37 +106,30 @@ export function CostGuide() {
           </p>
         </div>
 
-        {/* What drives cost + estimator CTA */}
-        <div className="mt-16 grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h3 className="font-display text-display-sm">What changes your interior cost</h3>
-            <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-              {FACTORS.map((f, i) => (
-                <Reveal as="li" key={f.title} delay={(i % 2) * 0.05} className="flex gap-4">
-                  <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] bg-sand text-accent-ink">
-                    <f.icon className="h-[22px] w-[22px]" strokeWidth={1.5} />
-                  </span>
-                  <span>
-                    <span className="block font-semibold">{f.title}</span>
-                    <span className="block text-[14px] leading-snug text-muted">{f.text}</span>
-                  </span>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-          <Reveal className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between gap-8 rounded-[6px] bg-umber p-8 text-canvas md:p-10">
-              <div>
-                <p className="flex items-center gap-2 font-mono text-label uppercase text-accent-soft"><Sparkles className="h-3.5 w-3.5" aria-hidden /> Interior Price Estimator</p>
-                <p className="mt-4 font-display text-[clamp(1.8rem,1.3rem+1.4vw,2.6rem)] leading-tight text-canvas">Planning Your Dream Home? Calculate Your Interior Budget.</p>
-                <p className="mt-4 text-[15px] leading-relaxed text-canvas/75">
-                  Choose your home, rooms, finish and extras for a room-by-room estimate — on screen and in your inbox — in about two minutes.
-                </p>
-              </div>
-              <ButtonLink to={ESTIMATOR_PATH} size="lg" arrow className="w-full sm:w-auto">Calculate My Interior Cost</ButtonLink>
-            </div>
-          </Reveal>
+        {/* What drives cost */}
+        <div className="mt-16">
+          <h3 className="font-display text-display-sm">What changes your interior cost</h3>
+          <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {FACTORS.map((f, i) => (
+              <Reveal as="li" key={f.title} delay={(i % 3) * 0.05} className="flex gap-4">
+                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] bg-sand text-accent-ink">
+                  <f.icon className="h-[22px] w-[22px]" strokeWidth={1.5} />
+                </span>
+                <span>
+                  <span className="block font-semibold">{f.title}</span>
+                  <span className="block text-[14px] leading-snug text-muted">{f.text}</span>
+                </span>
+              </Reveal>
+            ))}
+          </ul>
         </div>
+
+        {/* Estimator entry cards (Full home / Kitchen) */}
+        <Reveal className="mt-14">
+          <div className="rounded-[16px] bg-sand/70 p-6 text-center md:p-10 [&_h3]:mx-auto [&_ul]:mx-auto [&_ul]:max-w-3xl [&_ul]:text-left">
+            <EstimateStartCards />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

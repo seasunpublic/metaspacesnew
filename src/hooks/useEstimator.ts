@@ -18,6 +18,8 @@ export interface UnlockedContact {
   email: string;
   phone: string;
   location: string;
+  possession?: string;
+  whatsapp?: boolean;
   /** False when the lead was saved but the customer email could not be sent. */
   emailed: boolean;
   /** Serialized input the emailed estimate was based on. */
@@ -44,6 +46,7 @@ type Action =
   | { type: 'goto'; step: StepIndex }
   | { type: 'touch'; field: keyof EstimatorErrors }
   | { type: 'unlock'; contact: UnlockedContact }
+  | { type: 'preset'; spaces: SpaceId[] }
   | { type: 'reset' }
   | { type: 'restore'; state: State };
 
@@ -91,6 +94,9 @@ function reducer(state: State, a: Action): State {
       return { ...state, touched: { ...state.touched, [a.field]: true } };
     case 'unlock':
       return { ...state, unlocked: a.contact, step: RESULT_STEP };
+    case 'preset':
+      // Entry from a "Get Free Estimate" card (?for=kitchen / ?for=full-home): pre-select the space.
+      return { ...state, input: { ...state.input, spaces: a.spaces } };
     case 'reset':
       // Keep the visitor's contact details so a second estimate doesn't ask again.
       return { ...initial, unlocked: state.unlocked ? { ...state.unlocked, sentFor: '' } : undefined };
@@ -110,17 +116,27 @@ const STEP_FIELDS: Record<number, (keyof EstimatorErrors)[]> = {
 
 const STORAGE_KEY = 'ms_estimator_v2';
 
+/** Entry points from the "Get an estimate for your home" cards. */
+export const PRESETS: Record<string, SpaceId[]> = { 'full-home': ['completeHome'], kitchen: ['kitchen'] };
+
 export function useEstimator() {
   const [state, dispatch] = useReducer(reducer, initial);
 
-  // Restore an in-progress estimate (per tab) after hydration.
+  // Restore an in-progress estimate (per tab) after hydration, or apply a ?for= preset.
   useEffect(() => {
+    let restored = false;
     try {
       const raw = sessionStorage.getItem(STORAGE_KEY);
-      if (raw) dispatch({ type: 'restore', state: { ...initial, ...JSON.parse(raw) } });
+      if (raw) {
+        const saved = { ...initial, ...JSON.parse(raw) } as State;
+        dispatch({ type: 'restore', state: saved });
+        restored = saved.started;
+      }
     } catch {
       /* ignore unavailable storage */
     }
+    const preset = PRESETS[new URLSearchParams(window.location.search).get('for') ?? ''];
+    if (preset && !restored) dispatch({ type: 'preset', spaces: preset });
   }, []);
   useEffect(() => {
     try {

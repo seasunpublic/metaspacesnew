@@ -6,16 +6,24 @@ import { estimateDetails } from '../utils/estimateSummary';
 const contact = { name: 'Asha Rao', phone: '98765 43210', email: 'asha@example.com', location: 'Whitefield', consent: true as const };
 const meta = { source: 'estimator', page: '/interior-price-estimator.html', idempotencyKey: 'abcdefgh-1234-5678', startedAt: Date.now() - 10000 };
 
+const gate = { ...contact, possession: '0–3 months' as const, whatsapp: true };
+
 describe('estimate gate', () => {
-  it('requires an email before revealing the estimate', () => {
-    expect(estimateGateSchema.safeParse({ ...contact, email: '' }).success).toBe(false);
-    expect(estimateGateSchema.safeParse({ ...contact, email: 'not-an-email' }).success).toBe(false);
-    expect(estimateGateSchema.safeParse(contact).success).toBe(true);
+  it('needs name, mobile, possession and locality; email is optional but must be valid', () => {
+    expect(estimateGateSchema.safeParse({ ...gate, email: '' }).success).toBe(true);
+    expect(estimateGateSchema.safeParse(gate).success).toBe(true);
+    expect(estimateGateSchema.safeParse({ ...gate, email: 'not-an-email' }).success).toBe(false);
+    expect(estimateGateSchema.safeParse({ ...gate, possession: undefined }).success).toBe(false);
+    expect(estimateGateSchema.safeParse({ ...gate, possession: 'someday' }).success).toBe(false);
+    expect(estimateGateSchema.safeParse({ ...gate, location: '' }).success).toBe(false);
+    expect(estimateGateSchema.safeParse({ ...gate, phone: '12345' }).success).toBe(false);
   });
 
-  it('rejects estimate payloads without email, accepts other forms without one', () => {
-    expect(leadPayloadSchema.safeParse({ ...contact, email: '', formType: 'estimate', ...meta }).success).toBe(false);
+  it('accepts estimate payloads with or without email, and carries possession + WhatsApp opt-in', () => {
+    expect(leadPayloadSchema.safeParse({ ...gate, email: '', formType: 'estimate', ...meta }).success).toBe(true);
     expect(leadPayloadSchema.safeParse({ ...contact, email: '', formType: 'consultation', ...meta }).success).toBe(true);
+    const parsed = leadPayloadSchema.safeParse({ ...gate, formType: 'estimate', ...meta });
+    expect(parsed.success && parsed.data.possession === '0–3 months' && parsed.data.whatsapp === true).toBe(true);
   });
 
   it('sends structured ids and numbers that pass validation', () => {

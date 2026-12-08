@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { Info, Loader2, MailCheck, Pencil, Phone, RotateCcw } from 'lucide-react';
-import { PRICING } from '../../config/pricing';
-import type { EstimateResult, EstimatorInput } from '../../utils/estimator';
+import { PRICING, type FinishId } from '../../config/pricing';
+import { packageSplits, type EstimateResult, type EstimatorInput } from '../../utils/estimator';
+import { IncludedBar, PackageCards } from './PackageCards';
+import { POSSESSION_OPTIONS } from '../../services/leadSchema';
 import { formatLakh } from '../../utils/format';
 import { estimateDetails, estimateSummary, estimateWhatsappMessage } from '../../utils/estimateSummary';
 import { telUrl, whatsappUrl } from '../../services/whatsapp';
@@ -24,12 +26,14 @@ interface ResultsProps {
   result: EstimateResult;
   contact: UnlockedContact;
   onEdit: (s: StepIndex) => void;
+  /** Switch the highlighted package (finish) from the results screen. */
+  onChooseFinish: (f: FinishId) => void;
   onReset: () => void;
   /** Called after an updated estimate has been emailed. */
   onResent: (emailed: boolean) => void;
 }
 
-export function EstimateResults({ input, result, contact, onEdit, onReset, onResent }: ResultsProps) {
+export function EstimateResults({ input, result, contact, onEdit, onChooseFinish, onReset, onResent }: ResultsProps) {
   const [resendState, setResendState] = useState<'idle' | 'sending' | 'error'>('idle');
   const openedAt = useRef(Date.now() - 5000);
   const isStale = contact.sentFor !== inputKey(input);
@@ -37,6 +41,9 @@ export function EstimateResults({ input, result, contact, onEdit, onReset, onRes
   const waMessage = useMemo(() => estimateWhatsappMessage(input, result), [input, result]);
   const cfg = PRICING.configurations[input.configuration!];
   const rooms = result.lines.filter((l) => l.group === 'space');
+  const splits = useMemo(() => packageSplits(input), [input]);
+  const first = contact.name.split(' ')[0];
+  const possession = (POSSESSION_OPTIONS as readonly string[]).includes(contact.possession ?? '') ? (contact.possession as (typeof POSSESSION_OPTIONS)[number]) : undefined;
 
   const details: [string, string, StepIndex][] = [
     ['Property', PRICING.propertyTypes[input.propertyType!].label, 0],
@@ -55,6 +62,8 @@ export function EstimateResults({ input, result, contact, onEdit, onReset, onRes
           email: contact.email,
           phone: contact.phone,
           location: contact.location,
+          possession,
+          whatsapp: contact.whatsapp,
           consent: true,
           propertyType: PROPERTY_TO_FORM[input.propertyType!],
           configuration: CONFIG_TO_FORM[input.configuration!],
@@ -82,16 +91,18 @@ export function EstimateResults({ input, result, contact, onEdit, onReset, onRes
         <p className="flex items-start gap-3 text-[14px]">
           <MailCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
           {!ENV.formsLive ? (
-            <span><strong>Preview site:</strong> your details were not sent and no email went out. On metaspaces.in this estimate is emailed to the visitor and the lead reaches the design team.</span>
+            <span><strong>Preview site:</strong> your details were not sent and no email went out. On metaspaces.in the lead reaches the design team (and the estimate is emailed when an email is given).</span>
+          ) : !contact.email ? (
+            <span>Thanks, {first}. A Metaspaces designer will call you on <strong>{contact.phone}</strong> to walk you through these prices{contact.whatsapp ? ' and share updates on WhatsApp' : ''}.</span>
           ) : isStale ? (
             <span>You changed your selections. The estimate below is updated — the one sent to <strong>{contact.email}</strong> is your earlier version.</span>
           ) : !contact.emailed ? (
-            <span>Thanks, {contact.name.split(' ')[0]}. Your details reached our team, but we couldn't email the estimate to <strong>{contact.email}</strong> just now — a designer will share it with you when they call.</span>
+            <span>Thanks, {first}. Your details reached our team, but we couldn't email the estimate to <strong>{contact.email}</strong> just now — a designer will share it with you when they call.</span>
           ) : (
-            <span>Thanks, {contact.name.split(' ')[0]}. We've emailed this estimate to <strong>{contact.email}</strong>. Check your spam folder if it doesn't arrive in a few minutes.</span>
+            <span>Thanks, {first}. We've emailed this estimate to <strong>{contact.email}</strong>. Check your spam folder if it doesn't arrive in a few minutes.</span>
           )}
         </p>
-        {isStale && ENV.formsLive && (
+        {isStale && ENV.formsLive && !!contact.email && (
           <Button size="sm" variant="dark" onClick={resend} disabled={resendState === 'sending'} className="shrink-0">
             {resendState === 'sending' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…</> : 'Email me this updated estimate'}
           </Button>
@@ -99,11 +110,27 @@ export function EstimateResults({ input, result, contact, onEdit, onReset, onRes
         {resendState === 'error' && <p role="alert" className="text-[13px] font-medium text-[#b3261e]">Couldn't send it just now — please try again.</p>}
       </div>
 
-      {/* Headline range */}
+      {/* Three packages side by side */}
+      {splits && (
+        <section aria-labelledby="packages-heading" className="space-y-5">
+          <div className="text-center">
+            <h2 id="packages-heading" className="font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-semibold">
+              Your estimate for <span className="text-accent">3 finish options</span>
+            </h2>
+            <p className="mt-2 text-[14px] text-muted">{result.isSample ? 'Indicative sample estimates' : 'Indicative estimates'} for a {cfg.label} {PRICING.propertyTypes[input.propertyType!].label.toLowerCase()} — book a free consultation for your itemized quote.</p>
+          </div>
+          <IncludedBar input={input} onEdit={() => onEdit(3)} />
+          <div className="pt-3">
+            <PackageCards input={input} splits={splits} onChoose={onChooseFinish} />
+          </div>
+        </section>
+      )}
+
+      {/* Headline range for the chosen package */}
       <section aria-labelledby="estimate-heading" className="relative overflow-hidden bg-umber p-7 text-canvas md:p-10">
         <p id="estimate-heading" className="flex items-center gap-3 font-mono text-label uppercase text-accent-soft">
           <span aria-hidden className="h-px w-8 bg-accent" />
-          {result.isSample ? 'Indicative sample estimate' : 'Indicative estimate'}
+          Your pick · {PRICING.finishes[input.finish!].label} Interiors · {result.isSample ? 'indicative sample estimate' : 'indicative estimate'}
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2" aria-live="polite">
           <div>

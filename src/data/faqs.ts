@@ -52,7 +52,7 @@ export const ESTIMATOR_FAQS: Faq[] = [
   },
   {
     q: 'Why does the estimator ask for my contact details?',
-    a: 'So we can email you a copy of your estimate with the full room-by-room breakdown, and so a Metaspaces designer can follow up to turn it into a detailed quote. There is no charge and no obligation.',
+    a: 'So a Metaspaces designer can call you to turn the estimate into a detailed, itemized quote. If you add your email, we also send you the full room-by-room breakdown. There is no charge and no obligation.',
   },
   {
     q: 'What affects interior design cost in Bangalore?',

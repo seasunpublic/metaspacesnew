@@ -213,3 +213,53 @@ export function calculateEstimate(input: EstimatorInput, pricing: PricingConfig 
 
   return { ok: true, result: { lines, min, max, distribution, areaFactor, isSample: pricing.isSample } };
 }
+
+/** The three finish tiers shown side by side on the results screen, in display order. */
+export const PACKAGE_TIERS: FinishId[] = ['essential', 'premium', 'luxury'];
+
+export interface PackageSplit {
+  finish: FinishId;
+  result: EstimateResult;
+  /** Kitchen, wardrobes and everything else, rounded the same way as the totals. */
+  parts: { id: 'kitchen' | 'wardrobes' | 'other'; label: string; min: number; max: number }[];
+}
+
+/**
+ * Prices the same selection at every finish level and splits each total into
+ * Kitchen / Wardrobes / Other interiors — the three-column view on the results screen.
+ * Kitchen and wardrobes are carved out of the Complete Home package when it is chosen.
+ */
+export function packageSplits(input: EstimatorInput, pricing: PricingConfig = PRICING): PackageSplit[] | null {
+  const out: PackageSplit[] = [];
+  for (const finish of PACKAGE_TIERS) {
+    const r = calculateEstimate({ ...input, finish }, pricing);
+    if (!r.ok) return null;
+    const configuration = input.configuration!;
+    const pm = pricing.propertyTypes[input.propertyType!].multiplier;
+    const areaFactor = areaFactorFor(input.carpetArea, configuration, pricing);
+    const fm = pricing.finishes[finish].multiplier;
+    const spaces = normalizeSpaces(input.spaces, configuration, pricing);
+    const bundled = spaces.includes('completeHome') ? new Set(completeHomeSpaces(configuration, pricing)) : new Set<SpaceId>();
+    const discount = 1 - pricing.completeHome.packageDiscount;
+
+    const part = (id: 'kitchen' | 'wardrobes'): [number, number] | null => {
+      if (bundled.has(id)) return scale(spaceCost(id, configuration, areaFactor, pm, pricing), discount * fm);
+      if (spaces.includes(id)) return scale(spaceCost(id, configuration, areaFactor, pm, pricing), fm);
+      return null;
+    };
+    const totalMin = r.result.lines.reduce((s, l) => s + l.min, 0);
+    const totalMax = r.result.lines.reduce((s, l) => s + l.max, 0);
+    const parts: PackageSplit['parts'] = [];
+    let used: [number, number] = [0, 0];
+    for (const [id, label] of [['kitchen', 'Kitchen'], ['wardrobes', 'Wardrobes']] as const) {
+      const c = part(id);
+      if (!c) continue;
+      used = add(used, c);
+      parts.push({ id, label, min: roundDown(c[0], pricing.roundTo), max: roundUp(c[1], pricing.roundTo) });
+    }
+    const other: [number, number] = [totalMin - used[0], totalMax - used[1]];
+    if (other[1] > 0) parts.push({ id: 'other', label: parts.length ? 'Other interiors' : 'Interiors', min: roundDown(other[0], pricing.roundTo), max: roundUp(other[1], pricing.roundTo) });
+    out.push({ finish, result: r.result, parts });
+  }
+  return out;
+}

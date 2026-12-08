@@ -120,3 +120,41 @@ describe('formatting', () => {
     expect(formatLakh(95000)).toBe('₹95,000');
   });
 });
+
+describe('package splits (three finish tiers side by side)', () => {
+  it('prices every tier, cheapest first, and keeps the totals identical to calculateEstimate', async () => {
+    const { packageSplits } = await import('./estimator');
+    const input: EstimatorInput = { ...base, spaces: ['kitchen', 'wardrobes', 'living'], finish: 'premium' };
+    const splits = packageSplits(input)!;
+    expect(splits.map((s) => s.finish)).toEqual(['essential', 'premium', 'luxury']);
+    expect(splits[0].result.max).toBeLessThan(splits[1].result.max);
+    expect(splits[1].result.max).toBeLessThan(splits[2].result.max);
+    const direct = ok({ ...input, finish: 'luxury' });
+    expect(splits[2].result.min).toBe(direct.min);
+    expect(splits[2].result.max).toBe(direct.max);
+    expect(splits[1].parts.map((p) => p.id)).toEqual(['kitchen', 'wardrobes', 'other']);
+  });
+  it('parts add up to the total within rounding', async () => {
+    const { packageSplits } = await import('./estimator');
+    for (const spaces of [['kitchen'], ['completeHome'], ['living', 'tvUnit'], ['completeHome', 'studyArea']] as const) {
+      for (const s of packageSplits({ ...base, configuration: '3bhk', spaces: [...spaces], features: ['premiumLighting'] })!) {
+        const sumMin = s.parts.reduce((a, p) => a + p.min, 0);
+        const sumMax = s.parts.reduce((a, p) => a + p.max, 0);
+        expect(Math.abs(sumMin - s.result.min)).toBeLessThanOrEqual(3 * 5000);
+        expect(Math.abs(sumMax - s.result.max)).toBeLessThanOrEqual(3 * 5000);
+        for (const p of s.parts) expect(p.min).toBeLessThanOrEqual(p.max);
+      }
+    }
+  });
+  it('carves kitchen and wardrobes out of the Complete Home package', async () => {
+    const { packageSplits } = await import('./estimator');
+    const s = packageSplits({ ...base, spaces: ['completeHome'] })![0];
+    expect(s.parts.map((p) => p.id)).toEqual(['kitchen', 'wardrobes', 'other']);
+    const only = packageSplits({ ...base, spaces: ['living'] })![0];
+    expect(only.parts.map((p) => p.label)).toEqual(['Interiors']);
+  });
+  it('returns null while the selection is incomplete', async () => {
+    const { packageSplits } = await import('./estimator');
+    expect(packageSplits({ spaces: [], features: [] })).toBeNull();
+  });
+});

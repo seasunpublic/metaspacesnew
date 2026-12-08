@@ -63,7 +63,8 @@ Images: put originals in `assets-src/`, register them in `scripts/optimize-image
   `pricing.ts` shows "indicative sample estimate"). After changing rates, run `npm test`; the
   "lands near published ranges" test may need its bounds updated if the change is intentional.
 - **Forms must never show success unless the server/relay confirmed it** (see `src/services/leads.ts`).
-- Keep the estimator lead-gated: name/email/phone/location before the estimate is shown.
+- Keep the estimator lead-gated: name, mobile, possession timeline and locality before the estimate is
+  shown (WhatsApp opt-in defaults on; email is optional and, when given, the estimate is emailed).
 - Accessibility: every image needs meaningful `alt`; keep keyboard/focus behaviour; respect
   reduced motion (animations go through framer-motion `MotionConfig reducedMotion="user"`).
 - Performance: hero image stays the first thing loaded; heavy code (Three.js, Lenis) stays lazy.
