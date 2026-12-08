@@ -37,7 +37,7 @@ export async function relayLead(
     ...(fields.propertyType ? { Property: fields.propertyType } : {}),
     ...(fields.configuration ? { 'Home size': fields.configuration } : {}),
     ...(fields.service ? { Service: fields.service } : {}),
-    ...(fields.possession ? { Possession: fields.possession } : {}),
+    ...(fields.possession ? { 'Start / property status': fields.possession } : {}),
     ...(fields.whatsapp !== undefined ? { 'WhatsApp updates': fields.whatsapp ? 'Yes' : 'No' } : {}),
     ...(fields.contactTime ? { 'Preferred contact time': fields.contactTime } : {}),
     ...(fields.message ? { Message: fields.message } : {}),

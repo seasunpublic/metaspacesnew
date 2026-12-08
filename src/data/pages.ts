@@ -76,7 +76,7 @@ export const PAGES = {
     // NEW
     path: '/interior-price-estimator.html',
     title: 'Interior Price Estimator | Interior Design Cost in Bangalore | Metaspaces',
-    description: 'Estimate your home interior design cost in Bangalore in under two minutes. Choose your home, rooms, finish and extras for an indicative 1BHK–4BHK, villa or apartment interior budget.',
+    description: 'Estimate your home interior design cost in Bangalore in under two minutes. Choose your home, rooms and finish for an indicative 1BHK–4BHK, villa or apartment interior budget.',
     priority: 0.9,
   },
   faq: {

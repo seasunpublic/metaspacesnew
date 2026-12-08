@@ -40,14 +40,13 @@ export const FORM_TYPES = ['consultation', 'contact', 'service', 'estimate'] as 
 export type FormType = (typeof FORM_TYPES)[number];
 
 /**
- * "You're just one step away" form shown before the estimate is revealed: name, mobile,
- * possession timeline and locality are required; email is optional (when given, the
- * room-by-room estimate is emailed too).
+ * "Your details" step shown before the estimate is revealed: full name, phone, property
+ * location, how soon they need to start (property status) and consent are required;
+ * email is optional (when given, the room-by-room estimate is emailed too).
  */
 export const estimateGateSchema = leadFieldsSchema.extend({
-  location: trimmed(80).min(2, 'Choose your property locality'),
-  possession: z.enum(POSSESSION_OPTIONS, { errorMap: () => ({ message: 'Tell us when you get possession' }) }),
-  whatsapp: z.boolean(),
+  location: trimmed(80).min(2, 'Choose your property location'),
+  possession: z.enum(POSSESSION_OPTIONS, { errorMap: () => ({ message: 'Tell us how soon you need to start' }) }),
 });
 export type EstimateGateFields = z.infer<typeof estimateGateSchema>;
 

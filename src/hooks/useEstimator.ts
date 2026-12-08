@@ -4,14 +4,16 @@ import { calculateEstimate, isSpaceAvailable, normalizeSpaces, spaceQuantity, va
 import { track } from '../services/analytics';
 
 /**
- * Flow: choose home → rooms → finish → extras → share contact details → see estimate.
+ * Flow (6 steps): property → home size → finish → spaces → your details → estimate.
  * The estimate (and any running total) stays hidden until the details step has been
  * submitted successfully; the same submission emails the estimate to the visitor.
  */
-export const STEPS = ['Property', 'Home size', 'Finish', 'Spaces', 'Extras', 'Your details', 'Estimate'] as const;
-export type StepIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
-export const DETAILS_STEP = 5;
-export const RESULT_STEP = 6;
+export const STEPS = ['Property', 'Home size', 'Finish', 'Spaces', 'Your details', 'Estimate'] as const;
+export type StepIndex = 0 | 1 | 2 | 3 | 4 | 5;
+export const DETAILS_STEP = 4;
+export const RESULT_STEP = 5;
+/** Last question step before the details form. */
+const LAST_QUESTION = 3;
 
 export interface UnlockedContact {
   name: string;
@@ -111,10 +113,9 @@ const STEP_FIELDS: Record<number, (keyof EstimatorErrors)[]> = {
   1: ['configuration', 'carpetArea'],
   2: ['finish'],
   3: ['spaces'],
-  4: [],
 };
 
-const STORAGE_KEY = 'ms_estimator_v2';
+const STORAGE_KEY = 'ms_estimator_v3';
 
 /** Entry points from the "Get an estimate for your home" cards. */
 export const PRESETS: Record<string, SpaceId[]> = { 'full-home': ['completeHome'], kitchen: ['kitchen'] };
@@ -170,7 +171,7 @@ export function useEstimator() {
     }
     if (state.step === 0) track('estimator_start');
     // A visitor who already shared details goes straight to the (recalculated) estimate.
-    const to = (state.step === 4 && state.unlocked ? RESULT_STEP : Math.min(DETAILS_STEP, state.step + 1)) as StepIndex;
+    const to = (state.step === LAST_QUESTION && state.unlocked ? RESULT_STEP : Math.min(DETAILS_STEP, state.step + 1)) as StepIndex;
     track('estimator_step', { step: STEPS[to] });
     dispatch({ type: 'goto', step: to });
     return true;

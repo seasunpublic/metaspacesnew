@@ -48,7 +48,7 @@ export const FAQS: Faq[] = [
 export const ESTIMATOR_FAQS: Faq[] = [
   {
     q: 'How accurate is the interior price estimator?',
-    a: 'It gives an indicative range based on sample rates for your home size, rooms, finish level and extras. Your actual quote is itemized after a free consultation and site measurement, because layout, materials and site conditions change the final number.',
+    a: 'It gives an indicative range based on sample rates for your property type, home size, finish level and the spaces you choose. Your actual quote is itemized after a free consultation and site measurement, because layout, materials and site conditions change the final number.',
   },
   {
     q: 'Why does the estimator ask for my contact details?',

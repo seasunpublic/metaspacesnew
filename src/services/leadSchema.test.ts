@@ -6,10 +6,10 @@ import { estimateDetails } from '../utils/estimateSummary';
 const contact = { name: 'Asha Rao', phone: '98765 43210', email: 'asha@example.com', location: 'Whitefield', consent: true as const };
 const meta = { source: 'estimator', page: '/interior-price-estimator.html', idempotencyKey: 'abcdefgh-1234-5678', startedAt: Date.now() - 10000 };
 
-const gate = { ...contact, possession: '0–3 months' as const, whatsapp: true };
+const gate = { ...contact, possession: '0–3 months' as const };
 
 describe('estimate gate', () => {
-  it('needs name, mobile, possession and locality; email is optional but must be valid', () => {
+  it('needs name, phone, location, start timeline and consent; email is optional but must be valid', () => {
     expect(estimateGateSchema.safeParse({ ...gate, email: '' }).success).toBe(true);
     expect(estimateGateSchema.safeParse(gate).success).toBe(true);
     expect(estimateGateSchema.safeParse({ ...gate, email: 'not-an-email' }).success).toBe(false);
@@ -17,12 +17,13 @@ describe('estimate gate', () => {
     expect(estimateGateSchema.safeParse({ ...gate, possession: 'someday' }).success).toBe(false);
     expect(estimateGateSchema.safeParse({ ...gate, location: '' }).success).toBe(false);
     expect(estimateGateSchema.safeParse({ ...gate, phone: '12345' }).success).toBe(false);
+    expect(estimateGateSchema.safeParse({ ...gate, consent: false }).success).toBe(false);
   });
 
   it('accepts estimate payloads with or without email, and carries possession + WhatsApp opt-in', () => {
     expect(leadPayloadSchema.safeParse({ ...gate, email: '', formType: 'estimate', ...meta }).success).toBe(true);
     expect(leadPayloadSchema.safeParse({ ...contact, email: '', formType: 'consultation', ...meta }).success).toBe(true);
-    const parsed = leadPayloadSchema.safeParse({ ...gate, formType: 'estimate', ...meta });
+    const parsed = leadPayloadSchema.safeParse({ ...gate, whatsapp: true, formType: 'estimate', ...meta });
     expect(parsed.success && parsed.data.possession === '0–3 months' && parsed.data.whatsapp === true).toBe(true);
   });
 

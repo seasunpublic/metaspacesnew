@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Pencil } from 'lucide-react';
 import { PRICING, type FinishId } from '../../config/pricing';
 import type { EstimatorInput, PackageSplit } from '../../utils/estimator';
@@ -28,6 +28,13 @@ interface PackageCardsProps {
  */
 export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
   const [open, setOpen] = useState<FinishId | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  // On phones the packages swipe sideways: start on the visitor's pick.
+  useEffect(() => {
+    const list = listRef.current;
+    const card = list?.querySelector<HTMLElement>('[data-chosen="true"]');
+    if (list && card && list.scrollWidth > list.clientWidth) list.scrollLeft = card.offsetLeft - (list.clientWidth - card.clientWidth) / 2;
+  }, [input.finish]);
   const tiers = (Object.keys(PRICING.finishes) as FinishId[]);
   // Row labels for the locked preview, matching what the real split will show.
   const hasKitchen = input.spaces.includes('kitchen') || input.spaces.includes('completeHome');
@@ -35,7 +42,7 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
   const lockedRows = [hasKitchen && 'Kitchen', hasWardrobes && 'Wardrobes', hasKitchen || hasWardrobes ? 'Other interiors' : 'Interiors'].filter(Boolean) as string[];
 
   return (
-    <ul className="grid gap-4 md:grid-cols-3">
+    <ul ref={listRef} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 pt-3 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
       {tiers.map((id) => {
         const f = PRICING.finishes[id];
         const split = splits?.find((s) => s.finish === id);
@@ -45,30 +52,30 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
         return (
           <li
             key={id}
+            data-chosen={chosen}
             className={cn(
-              'relative flex flex-col rounded-[12px] border bg-white p-5 transition-shadow sm:p-6',
+              'relative flex w-[82%] shrink-0 snap-center flex-col rounded-[10px] border bg-white p-4 transition-shadow sm:p-5 md:w-auto',
               chosen ? 'border-accent shadow-soft ring-1 ring-accent' : 'border-line',
             )}
           >
             {chosen && <span className="absolute -top-3 left-5 rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">Your pick</span>}
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="font-sans text-[18px] font-bold leading-tight">{f.label} Interiors</h3>
+                <h3 className="font-sans text-[16.5px] font-bold leading-tight">{f.label} Interiors</h3>
                 <p className="mt-1 text-[13px] leading-snug text-muted">{TIER_TAGLINE[id]}</p>
               </div>
-              <span aria-hidden className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full', chosen ? 'bg-accent text-white' : 'bg-sand text-accent-ink')}>
+              <span aria-hidden className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full', chosen ? 'bg-accent text-white' : 'bg-sand text-accent-ink')}>
                 <Icon className="h-5 w-5" strokeWidth={1.6} />
               </span>
             </div>
 
-            <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Estimated range</p>
-            <p className="mt-1 font-display text-[clamp(1.5rem,1.2rem+1vw,1.9rem)] font-semibold leading-tight tabular-nums">
+            <p className="mt-3 font-display text-[clamp(1.3rem,1.1rem+0.8vw,1.6rem)] font-semibold leading-tight tabular-nums">
               {split ? <>{formatLakh(split.result.min)} <span className="text-muted">–</span> {formatLakh(split.result.max)}</> : MASK}
             </p>
 
-            <dl className="mt-5 divide-y divide-line rounded-[8px] bg-sand/70 px-4 text-[14px]">
+            <dl className="mt-3 divide-y divide-line rounded-[6px] bg-sand/70 px-3 text-[13px]">
               {(split ? split.parts.map((p) => ({ k: p.label, v: `${formatLakh(p.min)} – ${formatLakh(p.max)}` })) : lockedRows.map((k) => ({ k, v: MASK }))).map((row) => (
-                <div key={row.k} className="flex items-center justify-between gap-3 py-2.5">
+                <div key={row.k} className="flex items-center justify-between gap-3 py-1.5">
                   <dt className="text-muted">{row.k}</dt>
                   <dd className="font-semibold tabular-nums">{row.v}</dd>
                 </div>
@@ -82,7 +89,7 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
                   onClick={() => setOpen(expanded ? null : id)}
                   aria-expanded={expanded}
                   aria-controls={`pkg-${id}-details`}
-                  className="mt-4 inline-flex items-center gap-1 self-start text-[13.5px] font-semibold text-accent-ink hover:underline"
+                  className="mt-2.5 inline-flex items-center gap-1 self-start text-[13px] font-semibold text-accent-ink hover:underline"
                 >
                   View details <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} aria-hidden />
                 </button>
@@ -97,14 +104,14 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
                     <li className="pt-1 text-[12px] text-muted">{f.description}</li>
                   </ul>
                 )}
-                <div className="mt-auto pt-5">
+                <div className="mt-auto pt-3">
                   {chosen ? (
-                    <p className="flex h-11 items-center justify-center rounded-full bg-accent-soft/50 text-[14px] font-semibold text-accent-ink">Shown in detail below</p>
+                    <p className="flex h-9 items-center justify-center rounded-[6px] bg-accent-soft/50 text-[13.5px] font-semibold text-accent-ink">Your selected finish</p>
                   ) : (
                     <button
                       type="button"
                       onClick={() => onChoose?.(id)}
-                      className="flex h-11 w-full items-center justify-center rounded-full border border-accent text-[14px] font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-white"
+                      className="flex h-9 w-full items-center justify-center rounded-[6px] border border-accent text-[13.5px] font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-white"
                     >
                       Choose {f.label}
                     </button>
@@ -126,12 +133,12 @@ export function IncludedBar({ input, onEdit }: { input: EstimatorInput; onEdit?:
   const rooms = input.spaces.map((s) => PRICING.spaces[s].label);
   const extras = input.features.map((f) => PRICING.features[f].label);
   return (
-    <div className="flex flex-col gap-3 rounded-[10px] border border-line bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-[14px] leading-relaxed">
+    <div className="flex flex-col gap-2 rounded-[8px] border border-line bg-white px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-[13.5px] leading-snug">
         <strong className="text-accent-ink">What's included:</strong> {home}
         {rooms.length > 0 && <> · {rooms.join(', ')}</>}
         {extras.length > 0 && <> · Extras: {extras.join(', ')}</>}
-        <span className="block text-[12.5px] text-muted">Get a price closer to your requirement by changing the details.</span>
+        
       </p>
       {onEdit && (
         <button type="button" onClick={onEdit} className="inline-flex shrink-0 items-center gap-1.5 self-start text-[13px] font-bold uppercase tracking-[0.08em] text-accent-ink hover:underline sm:self-center">
