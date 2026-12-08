@@ -24,7 +24,7 @@
   :focus-visible {
     outline: 2px solid var(--c-accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 6px;
   }
   img, video { max-width: 100%; height: auto; }
   @media (prefers-reduced-motion: reduce) {
@@ -72,7 +72,7 @@ html.lenis, html.lenis body { height: auto; }
   .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
 
   .field-input {
-    @apply w-full rounded-[3px] border border-line bg-white/70 px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors;
+    @apply w-full rounded-[8px] border border-line bg-white/70 px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors;
   }
   .field-input:hover { border-color: var(--c-line-strong); }
   .field-input:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgba(31, 47, 107, 0.18); }

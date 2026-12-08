@@ -98,7 +98,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                   </motion.li>
                 ))}
               </ul>
-              <Link to={ESTIMATOR_PATH} className="mt-8 flex items-center justify-between rounded-[4px] border border-line bg-sand px-5 py-4">
+              <Link to={ESTIMATOR_PATH} className="mt-8 flex items-center justify-between rounded-[8px] border border-line bg-sand px-5 py-4">
                 <span>
                   <span className="label-accent block">Get Free Estimate</span>
                   <span className="mt-1 block font-display text-2xl leading-tight">Calculate your interior budget</span>
@@ -109,10 +109,10 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             <div className="space-y-3 border-t border-line px-6 py-5">
               <ButtonLink to={CONSULTATION_PATH} size="lg" className="w-full">Book Free Consultation</ButtonLink>
               <div className="grid grid-cols-2 gap-3">
-                <a href={telUrl} data-placement="mobile-menu" className="inline-flex h-12 items-center justify-center gap-2 rounded-[3px] border border-line text-[14px] font-semibold">
+                <a href={telUrl} data-placement="mobile-menu" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-line text-[14px] font-semibold">
                   <Phone className="h-4 w-4" aria-hidden /> Call
                 </a>
-                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-placement="mobile-menu" className="inline-flex h-12 items-center justify-center gap-2 rounded-[3px] border border-line text-[14px] font-semibold">
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-placement="mobile-menu" className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-line text-[14px] font-semibold">
                   <WhatsAppIcon className="h-4 w-4" /> WhatsApp
                 </a>
               </div>

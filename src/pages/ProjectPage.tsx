@@ -67,7 +67,7 @@ export default function ProjectPage() {
         <div className="shell">
           <button type="button" onClick={() => setViewer(0)} data-cursor="view" className="group relative block w-full cursor-zoom-in overflow-hidden text-left" aria-label={`Open ${p.title} photos full screen`}>
             <Picture image={p.gallery[0]} alt={`${p.title} — home interior by Metaspaces in ${p.location}`} sizes="(min-width: 1408px) 1360px, 100vw" priority ratio="16 / 10" imgClassName="transition-transform duration-[1.2s] ease-studio group-hover:scale-[1.03]" />
-            <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-canvas/90 px-3.5 py-2 font-mono text-label uppercase text-ink backdrop-blur">
+            <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-canvas/90 px-3.5 py-2 font-mono text-label uppercase text-ink backdrop-blur rounded-[6px]">
               <Expand className="h-3.5 w-3.5" aria-hidden /> {gallery.length > 1 ? `View ${gallery.length} photos` : 'View full screen'}
             </span>
           </button>
@@ -102,7 +102,7 @@ export default function ProjectPage() {
                 </RevealImage>
               ))}
               {p.gallery.length === 1 && (
-                <Reveal className="flex flex-col justify-between gap-8 bg-sand p-8 md:p-10">
+                <Reveal className="flex flex-col justify-between gap-8 bg-sand p-8 md:p-10 rounded-[14px]">
                   <p className="font-display text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] leading-tight">
                     Every Metaspaces project starts with a free conversation about how you live — then a 3D design and an itemized quote.
                   </p>

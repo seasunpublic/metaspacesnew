@@ -27,7 +27,7 @@ export function Picture({ image, alt, sizes, className, imgClassName, priority, 
   const priorityAttrs = priority ? ({ fetchpriority: 'high' } as Record<string, string>) : {};
   return (
     <div
-      className={cn('relative overflow-hidden', fill && 'h-full w-full', className)}
+      className={cn('relative overflow-hidden', fill ? 'h-full w-full' : 'rounded-[14px]', className)}
       style={{ backgroundColor: meta.color, aspectRatio: fill ? undefined : ratio ?? `${meta.width} / ${meta.height}`, ...style }}
     >
       <img

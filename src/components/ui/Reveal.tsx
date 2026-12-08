@@ -33,8 +33,8 @@ export function RevealImage({ children, className, delay = 0 }: { children: Reac
     <motion.div
       data-reveal
       className={className}
-      initial={{ clipPath: 'inset(18% 0% 0% 0%)', opacity: 0.4 }}
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+      initial={{ clipPath: 'inset(18% 0% 0% 0% round 14px)', opacity: 0.4 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 14px)', opacity: 1 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ duration: 1.1, ease: EASE, delay }}
     >

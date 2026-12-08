@@ -118,7 +118,7 @@ export function EstimateGate({ input, result, onUnlocked, onBack }: Props) {
           <div>
             <Label htmlFor={id('phone')}>Phone number</Label>
             <div className="flex">
-              <span aria-hidden className="flex shrink-0 items-center whitespace-nowrap rounded-l-[3px] border border-r-0 border-line bg-sand px-1.5 text-[12.5px] font-semibold sm:px-2.5 sm:text-[13px]">+91</span>
+              <span aria-hidden className="flex shrink-0 items-center whitespace-nowrap rounded-l-[8px] border border-r-0 border-line bg-sand px-1.5 text-[12.5px] font-semibold sm:px-2.5 sm:text-[13px]">+91</span>
               <input id={id('phone')} type="tel" inputMode="tel" autoComplete="tel-national" className={cn(small, 'rounded-l-none')} aria-invalid={!!errors.phone} aria-describedby={describedBy(id('phone'), errors.phone?.message)} {...register('phone')} />
             </div>
             <FieldError id={`${id('phone')}-error`} message={errors.phone?.message} />
@@ -145,7 +145,7 @@ export function EstimateGate({ input, result, onUnlocked, onBack }: Props) {
               <label
                 key={p}
                 className={cn(
-                  'flex h-9 cursor-pointer items-center justify-center rounded-[6px] border px-1 text-center text-[12.5px] font-semibold transition-colors',
+                  'flex h-9 cursor-pointer items-center justify-center rounded-[8px] border px-1 text-center text-[12.5px] font-semibold transition-colors',
                   possession === p ? 'border-accent bg-accent text-white' : 'border-accent/70 text-accent-ink hover:bg-accent-soft/40',
                   'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
                 )}
@@ -169,7 +169,7 @@ export function EstimateGate({ input, result, onUnlocked, onBack }: Props) {
         <FieldError id={id('consent-error')} message={errors.consent?.message} />
 
         {serverError && (
-          <div id={id('server')} role="alert" className="mt-3 flex gap-2 rounded-[6px] border border-[#b3261e]/30 bg-[#b3261e]/5 p-2.5 text-[13px]">
+          <div id={id('server')} role="alert" className="mt-3 flex gap-2 rounded-[8px] border border-[#b3261e]/30 bg-[#b3261e]/5 p-2.5 text-[13px]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#b3261e]" aria-hidden />
             <span>{serverError}</span>
           </div>

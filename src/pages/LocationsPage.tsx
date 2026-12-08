@@ -46,7 +46,7 @@ export default function LocationsPage() {
                 </span>
               </Reveal>
             </div>
-            <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+            <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-8 overflow-hidden rounded-[14px]">
               {FEATURED_LOCALITIES.map((l) => (
                 <li key={l.name} id={localityAnchor(l.name)} className="scroll-mt-[calc(var(--header-h)+1rem)] bg-canvas target:bg-accent-soft/40">
                   <Link to={`${CONSULTATION_PATH}?area=${encodeURIComponent(l.name)}`} className="group block h-full p-6 transition-colors hover:bg-white">

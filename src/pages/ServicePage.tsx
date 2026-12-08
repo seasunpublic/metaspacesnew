@@ -76,7 +76,7 @@ export default function ServicePage({ slug }: { slug: string }) {
           <div className="lg:col-span-5">
             <SectionHeading label={`Why our ${s.shortName.toLowerCase()}`} title={<span id="detail-title">{s.detailHeading}</span>} intro={s.detailText} />
           </div>
-          <ul className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-7">
+          <ul className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-7 overflow-hidden rounded-[14px]">
             {s.features.map((f, i) => (
               <Reveal as="li" key={f.title} delay={(i % 2) * 0.06} className="flex gap-4 bg-canvas p-7">
                 <Check className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden />

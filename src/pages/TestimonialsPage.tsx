@@ -41,7 +41,7 @@ export default function TestimonialsPage() {
               </span>
             </Reveal>
           </div>
-          <ul className="mt-16 grid gap-px border border-line bg-line lg:grid-cols-3">
+          <ul className="mt-16 grid gap-px border border-line bg-line lg:grid-cols-3 overflow-hidden rounded-[14px]">
             {TESTIMONIALS.map((t, i) => (
               <Reveal as="li" key={t.name} delay={i * 0.08} className="flex flex-col bg-canvas p-8 md:p-10">
                 <figure className="m-0 flex flex-1 flex-col">

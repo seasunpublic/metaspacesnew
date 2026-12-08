@@ -97,7 +97,7 @@ export default function EstimatorPage() {
                   />
                 )}
                 {step >= DETAILS_STEP && !outcome.ok && (
-                  <div role="alert" className="rounded-[10px] border border-line bg-white p-6">
+                  <div role="alert" className="rounded-[14px] border border-line bg-white p-6">
                     <p className="font-semibold">A few details are missing.</p>
                     <ul className="mt-2 list-disc pl-5 text-[14px] text-muted">
                       {Object.values(outcome.errors).map((e) => <li key={e}>{e}</li>)}

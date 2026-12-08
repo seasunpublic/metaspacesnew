@@ -58,14 +58,14 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal className="border border-line bg-white/60 p-6 md:p-10">
+            <Reveal className="border border-line bg-white/60 p-6 md:p-10 rounded-[14px]">
               <h2 className="text-display-sm">Send us a message</h2>
               <p className="mb-8 mt-2 text-[14px] text-muted">We'll respond within one business day.</p>
               <LeadForm formType="contact" source="contact-page" submitLabel="Send message" />
             </Reveal>
             <a href={SITE.mapUrl} target="_blank" rel="noopener noreferrer" className="group relative mt-6 block overflow-hidden" aria-label="Open directions to the Metaspaces studio in Google Maps">
               <Picture image="studio-storefront" alt="Metaspaces studio storefront in Bangalore" sizes="(min-width: 1024px) 45vw, 100vw" ratio="16 / 9" imgClassName="transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute bottom-4 left-4 bg-canvas px-4 py-2 text-[14px] font-semibold">Tap for directions to our studio in Google Maps →</span>
+              <span className="absolute bottom-4 left-4 bg-canvas px-4 py-2 text-[14px] font-semibold rounded-[6px]">Tap for directions to our studio in Google Maps →</span>
             </a>
           </div>
         </div>

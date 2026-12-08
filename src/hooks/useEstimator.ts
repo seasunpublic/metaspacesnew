@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import type { ConfigurationId, FeatureId, FinishId, PropertyTypeId, SpaceId } from '../config/pricing';
+import { PRICING } from '../config/pricing';
 import { calculateEstimate, isSpaceAvailable, normalizeSpaces, toggleSpaceSelection, spaceQuantity, validateCarpetArea, type EstimatorErrors, type EstimatorInput } from '../utils/estimator';
 import { track } from '../services/analytics';
 
@@ -131,8 +132,12 @@ export function useEstimator() {
     } catch {
       /* ignore unavailable storage */
     }
-    const preset = PRESETS[new URLSearchParams(window.location.search).get('for') ?? ''];
+    const params = new URLSearchParams(window.location.search);
+    const preset = PRESETS[params.get('for') ?? ''];
     if (preset && !restored) dispatch({ type: 'preset', spaces: preset });
+    // ?bhk=3bhk from the "Get your free estimate" popup pre-selects the home size.
+    const bhk = params.get('bhk');
+    if (bhk && !restored && bhk in PRICING.configurations) dispatch({ type: 'setConfiguration', value: bhk as ConfigurationId });
   }, []);
   useEffect(() => {
     try {

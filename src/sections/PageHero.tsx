@@ -45,7 +45,7 @@ export function PageHero({ crumbs, label, title, intro, image, imageAlt = '', ac
         {image && (
           <div className="relative h-[46svh] min-h-[300px] lg:col-span-6 lg:h-auto lg:min-h-[560px]">
             <Picture image={image} alt={imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" priority fill className="absolute inset-0" />
-            {figure && <p aria-hidden className="absolute bottom-4 left-4 bg-canvas/90 px-3 py-1.5 font-mono text-label uppercase">{figure}</p>}
+            {figure && <p aria-hidden className="absolute bottom-4 left-4 bg-canvas/90 px-3 py-1.5 font-mono text-label uppercase rounded-[6px]">{figure}</p>}
           </div>
         )}
       </div>

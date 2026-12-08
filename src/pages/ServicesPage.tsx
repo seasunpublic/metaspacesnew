@@ -56,7 +56,7 @@ export default function ServicesPage() {
       <section id="finishing" className="section bg-sand" aria-labelledby="finishing-title">
         <div className="shell">
           <SectionHeading label="Ceiling, lighting & decor" title={<span id="finishing-title">Everything a finished home needs</span>} intro="Beyond the headline services, we handle the details that make a home feel complete." />
-          <ul className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-[14px]">
             {FINISHING_SERVICES.map((f, i) => (
               <Reveal as="li" key={f.title} delay={(i % 4) * 0.05} className="bg-sand p-7">
                 <h3 className="font-sans text-[17px] font-semibold">{f.title}</h3>

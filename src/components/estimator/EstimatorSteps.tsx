@@ -51,7 +51,7 @@ export function Option({ type, name, value, checked, onChange, children, sub, di
     <label
       title={title}
       className={cn(
-        'flex min-h-[44px] cursor-pointer select-none flex-col items-center justify-center rounded-[6px] border px-2 py-1.5 text-center leading-tight transition-colors duration-150',
+        'flex min-h-[44px] cursor-pointer select-none flex-col items-center justify-center rounded-[8px] border px-2 py-1.5 text-center leading-tight transition-colors duration-150',
         checked ? 'border-accent bg-accent text-white' : disabled ? 'border-line bg-sand/50 text-muted/60' : 'border-accent/70 bg-white text-accent-ink hover:bg-accent-soft/40',
         disabled && 'cursor-default',
         'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',

@@ -123,7 +123,7 @@ export function LeadForm({
             role="status"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className={cn('rounded-[4px] border p-8', dark ? 'border-canvas/20 bg-canvas/5' : 'border-line bg-white/70')}
+            className={cn('rounded-[8px] border p-8', dark ? 'border-canvas/20 bg-canvas/5' : 'border-line bg-white/70')}
           >
             <CheckCircle2 className="h-9 w-9 text-accent" aria-hidden />
             {!ENV.formsLive ? (
@@ -222,7 +222,7 @@ export function LeadForm({
             </div>
 
             {status === 'error' && serverError && (
-              <div id={id('server-error')} role="alert" className="flex gap-3 rounded-[4px] border border-[#b3261e]/30 bg-[#b3261e]/5 p-4 text-[14px] sm:col-span-2 [.on-dark_&]:border-[#ffb4a8]/40 [.on-dark_&]:bg-[#ffb4a8]/10">
+              <div id={id('server-error')} role="alert" className="flex gap-3 rounded-[8px] border border-[#b3261e]/30 bg-[#b3261e]/5 p-4 text-[14px] sm:col-span-2 [.on-dark_&]:border-[#ffb4a8]/40 [.on-dark_&]:bg-[#ffb4a8]/10">
                 <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#b3261e] [.on-dark_&]:text-[#ffb4a8]" aria-hidden />
                 <span>{serverError}</span>
               </div>
@@ -238,7 +238,7 @@ export function LeadForm({
                   submitLabel
                 )}
               </Button>
-              <a href={waLink} target="_blank" rel="noopener noreferrer" data-placement={`${source}-form`} className={cn('inline-flex h-14 items-center justify-center gap-2 rounded-[3px] border px-6 text-[14px] font-semibold transition-colors', dark ? 'border-canvas/30 hover:bg-canvas/10' : 'border-line hover:border-ink')}>
+              <a href={waLink} target="_blank" rel="noopener noreferrer" data-placement={`${source}-form`} className={cn('inline-flex h-14 items-center justify-center gap-2 rounded-[8px] border px-6 text-[14px] font-semibold transition-colors', dark ? 'border-canvas/30 hover:bg-canvas/10' : 'border-line hover:border-ink')}>
                 <WhatsAppIcon className="h-4 w-4 text-[#1f8f57]" /> Or WhatsApp us
               </a>
             </div>

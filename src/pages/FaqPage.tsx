@@ -29,7 +29,7 @@ export default function FaqPage() {
             <Accordion items={all} />
           </Reveal>
           <aside className="lg:col-span-3 lg:col-start-10">
-            <div className="sticky top-[calc(var(--header-h)+2rem)] border border-line bg-sand p-7">
+            <div className="sticky top-[calc(var(--header-h)+2rem)] border border-line bg-sand p-7 rounded-[14px]">
               <p className="label-accent">Still deciding?</p>
               <p className="mt-3 font-display text-[1.75rem] leading-tight">Get an indicative budget for your home in two minutes.</p>
               <ButtonLink to={ESTIMATOR_PATH} className="mt-6 w-full" arrow>Calculate My Interior Cost</ButtonLink>

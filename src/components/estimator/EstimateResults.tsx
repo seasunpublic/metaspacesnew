@@ -28,7 +28,7 @@ interface ResultsProps {
   onResent: (emailed: boolean) => void;
 }
 
-const cta = 'inline-flex h-11 items-center justify-center gap-2 rounded-[6px] px-5 text-[14px] font-semibold transition-colors';
+const cta = 'inline-flex h-11 items-center justify-center gap-2 rounded-[8px] px-5 text-[14px] font-semibold transition-colors';
 
 /** Step 6 — Estimate: three finish packages side by side, compact enough for one screen. */
 export function EstimateResults({ input, result, contact, onEdit, onChooseFinish, onReset, onResent }: ResultsProps) {

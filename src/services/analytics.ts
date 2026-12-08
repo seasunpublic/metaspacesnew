@@ -17,6 +17,8 @@ export type AnalyticsEvent =
   | 'estimator_step'
   | 'estimator_complete'
   | 'elite_enquiry_click'
+  | 'estimate_popup_view'
+  | 'estimate_popup_click'
   | 'whatsapp_click'
   | 'phone_click'
   | 'email_click';

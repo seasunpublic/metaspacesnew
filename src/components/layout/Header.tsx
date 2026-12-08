@@ -60,7 +60,7 @@ export function Header() {
           <div className="flex items-center gap-2 md:gap-3">
             <Link
               to={ESTIMATOR_PATH}
-              className="hidden h-10 items-center gap-2 rounded-[3px] bg-gold px-4 text-[14px] font-bold text-umber shadow-lift transition-colors hover:bg-gold-ink lg:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-[8px] bg-gold px-4 text-[14px] font-bold text-umber shadow-lift transition-colors hover:bg-gold-ink lg:inline-flex"
             >
               <span className="relative flex h-2 w-2" aria-hidden>
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:animate-none" />
@@ -170,10 +170,10 @@ function ServicesMenu({ item }: { item: (typeof PRIMARY_NAV)[number] }) {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-3"
           >
-            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-line bg-line shadow-soft">
+            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[8px] border border-line bg-line shadow-soft">
               {item.children!.map((c) => (
                 <li key={c.label} className="bg-canvas">
-                  <Link to={c.to} className="group block h-full p-5 transition-colors hover:bg-white focus-visible:bg-white">
+                  <Link to={c.to} className="group block h-full rounded-[10px] p-5 transition-colors hover:bg-white focus-visible:bg-white">
                     <span className="flex items-center justify-between font-display text-[22px] leading-tight text-ink group-hover:text-accent-ink">{c.label}</span>
                     {c.text && <span className="mt-1.5 block text-[13px] leading-snug text-muted">{c.text}</span>}
                   </Link>

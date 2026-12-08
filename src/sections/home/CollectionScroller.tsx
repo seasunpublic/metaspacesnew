@@ -121,7 +121,7 @@ export function CollectionScroller() {
             );
           })}
           <li className={cn('shrink-0 snap-start self-stretch', pinned ? 'w-[24vw] max-w-[380px]' : 'w-[70vw] sm:w-[40vw]')}>
-            <Link to="/projects.html" className="group flex h-full min-h-[280px] flex-col justify-between bg-umber p-8 text-canvas">
+            <Link to="/projects.html" className="group flex h-full min-h-[280px] flex-col justify-between bg-umber p-8 text-canvas rounded-[14px]">
               <span className="font-mono text-label uppercase text-accent-soft">{PROJECTS.length} projects · Bangalore</span>
               <span>
                 <span className="block font-display text-[clamp(1.8rem,1.3rem+1.2vw,2.6rem)] leading-tight">See the full gallery</span>

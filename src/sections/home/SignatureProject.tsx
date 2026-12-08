@@ -31,7 +31,7 @@ export function SignatureProject({ slug = 'olive-tv-wall-living-room' }: { slug?
                 <Picture image={p.gallery[1]} alt={`Another view of ${p.title.toLowerCase()} by Metaspaces`} sizes="30vw" ratio="4 / 3" />
               </RevealImage>
             )}
-            <Reveal delay={0.15} className="flex flex-1 flex-col justify-between border border-ink/70">
+            <Reveal delay={0.15} className="flex flex-1 flex-col justify-between border border-ink/70 rounded-[14px]">
               <dl>
                 {facts.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[6.5rem_1fr] border-b border-ink/20 last:border-b-0">

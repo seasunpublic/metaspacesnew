@@ -20,7 +20,7 @@ export function WhySection() {
             </div>
           </Reveal>
         </div>
-        <ul className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-7">
+        <ul className="grid gap-px self-start border border-line bg-line sm:grid-cols-2 lg:col-span-7 overflow-hidden rounded-[14px]">
           {STRENGTHS.map((s, i) => (
             <Reveal as="li" key={s.title} delay={(i % 2) * 0.08} className="bg-sand p-7">
               <h3 className="font-sans text-[17px] font-semibold">{s.title}</h3>

@@ -4,6 +4,7 @@ import { MotionConfig, motion } from 'framer-motion';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { ContactDock } from '../components/layout/ContactDock';
+import { EstimatePopup } from '../components/layout/EstimatePopup';
 import { CursorFollower } from '../components/CursorFollower';
 import { trackPageView } from '../services/analytics';
 import { destroySmoothScroll, initSmoothScroll, scrollToTarget } from '../services/smoothScroll';
@@ -69,6 +70,7 @@ export function RootLayout() {
       </motion.main>
       <Footer />
       <ContactDock />
+      <EstimatePopup />
       <CursorFollower />
 
       {/* Page transition: a dark panel lifts away to reveal the new page. */}

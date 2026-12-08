@@ -51,7 +51,7 @@ export function FinalCta({
           </Reveal>
         </div>
         <Reveal delay={0.1} className="lg:col-span-7">
-          <div className="border border-canvas/15 bg-canvas/[0.04] p-6 md:p-10">
+          <div className="border border-canvas/15 bg-canvas/[0.04] p-6 md:p-10 rounded-[14px]">
             <h3 className="mb-2 text-display-sm text-canvas">Book your free consultation</h3>
             <p className="mb-8 text-[14px] text-canvas/65">We'll respond within one business day.</p>
             <LeadForm formType={formType} source={source} tone="dark" defaults={defaults} whatsappMessage={whatsappMessage} />

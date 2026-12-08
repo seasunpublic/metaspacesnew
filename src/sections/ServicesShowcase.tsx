@@ -53,13 +53,13 @@ export function ServicesShowcase({ headingAs = 'h2' }: { headingAs?: 'h2' | 'h1'
             ))}
           </ol>
           <div className="relative lg:col-span-6">
-            <div className="sticky top-[calc(var(--header-h)+2rem)] aspect-[4/5] overflow-hidden">
+            <div className="sticky top-[calc(var(--header-h)+2rem)] aspect-[4/5] overflow-hidden rounded-[14px]">
               <AnimatePresence initial={false}>
                 <motion.div key={ITEMS[active].image} className="absolute inset-0" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
                   <Picture image={ITEMS[active].image} alt={`${ITEMS[active].name} by Metaspaces in Bangalore`} sizes="45vw" fill />
                 </motion.div>
               </AnimatePresence>
-              <p className="absolute bottom-4 left-4 z-10 bg-canvas/90 px-3 py-1.5 font-mono text-label uppercase text-ink">Fig. {String(active + 2).padStart(2, '0')} — {ITEMS[active].name}</p>
+              <p className="absolute bottom-4 left-4 z-10 bg-canvas/90 px-3 py-1.5 font-mono text-label uppercase text-ink rounded-[6px]">Fig. {String(active + 2).padStart(2, '0')} — {ITEMS[active].name}</p>
             </div>
           </div>
         </div>

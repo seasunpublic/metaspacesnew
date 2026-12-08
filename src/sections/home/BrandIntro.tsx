@@ -47,7 +47,7 @@ export function BrandIntro() {
       </div>
 
       <div className="shell mt-24">
-        <Reveal className="flex flex-col items-start justify-between gap-6 border border-line bg-sand px-6 py-7 md:flex-row md:items-center md:px-10">
+        <Reveal className="flex flex-col items-start justify-between gap-6 border border-line bg-sand px-6 py-7 md:flex-row md:items-center md:px-10 rounded-[14px]">
           <div>
             <p className="label-accent">{SITE.offer.label}</p>
             <p className="mt-2 font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] leading-tight">{SITE.offer.text}</p>

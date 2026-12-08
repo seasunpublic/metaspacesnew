@@ -79,7 +79,7 @@ export function CostGuide() {
               className="grid gap-5 md:grid-cols-3"
             >
               {pricing.packages.map((p) => (
-                <li key={p.name} className={cn('relative flex flex-col rounded-[6px] border p-7', p.featured ? 'border-ink bg-ink text-canvas shadow-soft' : 'border-line bg-white/60')}>
+                <li key={p.name} className={cn('relative flex flex-col rounded-[8px] border p-7', p.featured ? 'border-ink bg-ink text-canvas shadow-soft' : 'border-line bg-white/60')}>
                   {p.featured && <span className="absolute right-5 top-5 bg-accent px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white">Popular</span>}
                   <p className={cn('font-mono text-label uppercase', p.featured ? 'text-canvas/70' : 'text-muted')}>{p.name}</p>
                   <p className="mt-4 font-display text-[clamp(2.4rem,1.8rem+1.6vw,3.25rem)] leading-none">
@@ -112,7 +112,7 @@ export function CostGuide() {
           <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {FACTORS.map((f, i) => (
               <Reveal as="li" key={f.title} delay={(i % 3) * 0.05} className="flex gap-4">
-                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] bg-sand text-accent-ink">
+                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-sand text-accent-ink">
                   <f.icon className="h-[22px] w-[22px]" strokeWidth={1.5} />
                 </span>
                 <span>

@@ -51,13 +51,13 @@ export default function ConsultationPage() {
               <h3 className="font-sans text-[15px] font-semibold">Prefer to talk now?</h3>
               <p className="text-[15px] text-muted">Reach our design expert directly.</p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <a href={telUrl} data-placement="consultation-page" className="inline-flex h-12 items-center gap-2 rounded-[3px] border border-ink px-5 text-[14px] font-semibold hover:bg-ink hover:text-canvas"><Phone className="h-4 w-4" aria-hidden />{SITE.phoneDisplay}</a>
-                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-placement="consultation-page" className="inline-flex h-12 items-center gap-2 rounded-[3px] border border-line px-5 text-[14px] font-semibold hover:border-ink"><WhatsAppIcon className="h-4 w-4 text-[#1f8f57]" />WhatsApp</a>
+                <a href={telUrl} data-placement="consultation-page" className="inline-flex h-12 items-center gap-2 rounded-[8px] border border-ink px-5 text-[14px] font-semibold hover:bg-ink hover:text-canvas"><Phone className="h-4 w-4" aria-hidden />{SITE.phoneDisplay}</a>
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-placement="consultation-page" className="inline-flex h-12 items-center gap-2 rounded-[8px] border border-line px-5 text-[14px] font-semibold hover:border-ink"><WhatsAppIcon className="h-4 w-4 text-[#1f8f57]" />WhatsApp</a>
               </div>
             </div>
           </div>
           <div className="lg:col-span-7">
-            <Reveal className="border border-line bg-white/60 p-6 md:p-10">
+            <Reveal className="border border-line bg-white/60 p-6 md:p-10 rounded-[14px]">
               <h2 className="text-display-sm">Tell us about your home</h2>
               <p className="mb-8 mt-2 text-[14px] text-muted">We'll respond within one business day.</p>
               <LeadForm formType="consultation" source={area ? `consultation:${area}` : 'consultation-page'} defaults={defaults} key={area ?? 'none'} />

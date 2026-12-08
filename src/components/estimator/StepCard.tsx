@@ -43,7 +43,7 @@ export function StepCard({ input, children, primary, onBack }: StepCardProps) {
 
   return (
     <>
-      <div className="overflow-hidden rounded-[10px] border border-line bg-white shadow-[0_1px_2px_rgba(41,37,31,0.04)] lg:grid lg:min-h-[372px] lg:grid-cols-2">
+      <div className="overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_1px_2px_rgba(41,37,31,0.04)] lg:grid lg:min-h-[372px] lg:grid-cols-2">
         <div className="p-4 sm:p-7">{children}</div>
         <div className="relative hidden flex-col items-center justify-between border-l border-line px-6 pb-5 pt-4 lg:flex">
           <IsoHome highlight={highlight} className="h-[250px] w-full max-w-[400px]" />
@@ -68,5 +68,5 @@ export function StepCard({ input, children, primary, onBack }: StepCardProps) {
 }
 
 export const primaryBtn = cn(
-  'inline-flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-[6px] bg-gold px-8 text-[15px] font-bold uppercase tracking-[0.06em] text-umber transition-colors hover:bg-gold-ink disabled:opacity-70',
+  'inline-flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-[8px] bg-gold px-8 text-[15px] font-bold uppercase tracking-[0.06em] text-umber transition-colors hover:bg-gold-ink disabled:opacity-70',
 );

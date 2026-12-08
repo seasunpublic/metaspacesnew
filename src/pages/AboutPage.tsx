@@ -65,7 +65,7 @@ export default function AboutPage() {
       <section className="section bg-sand" aria-labelledby="values-title">
         <div className="shell">
           <SectionHeading label="Our values" title={<span id="values-title">Our values</span>} />
-          <ul className="mt-14 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-14 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3 overflow-hidden rounded-[14px]">
             {VALUES.map((v, i) => (
               <Reveal as="li" key={v.title} delay={(i % 3) * 0.06} className="bg-sand p-8">
                 <h3 className="text-display-sm">{v.title}</h3>

@@ -57,7 +57,7 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
             key={id}
             data-chosen={chosen}
             className={cn(
-              'relative flex w-[82%] shrink-0 snap-center flex-col rounded-[10px] border bg-white p-4 transition-shadow sm:p-5 md:w-auto',
+              'relative flex w-[82%] shrink-0 snap-center flex-col rounded-[14px] border bg-white p-4 transition-shadow sm:p-5 md:w-auto',
               chosen ? 'border-accent shadow-soft ring-1 ring-accent' : 'border-line',
             )}
           >
@@ -76,7 +76,7 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
               {split ? <>{formatLakh(split.result.min)} <span className="text-muted">–</span> {formatLakh(split.result.max)}</> : MASK}
             </p>
 
-            <dl className="mt-3 divide-y divide-line rounded-[6px] bg-sand/70 px-3 text-[13px]">
+            <dl className="mt-3 divide-y divide-line rounded-[8px] bg-sand/70 px-3 text-[13px]">
               {(split ? split.parts.map((p) => ({ k: p.label, v: `${formatLakh(p.min)} – ${formatLakh(p.max)}` })) : lockedRows.map((k) => ({ k, v: MASK }))).map((row) => (
                 <div key={row.k} className="flex items-center justify-between gap-3 py-1.5">
                   <dt className="text-muted">{row.k}</dt>
@@ -109,12 +109,12 @@ export function PackageCards({ input, splits, onChoose }: PackageCardsProps) {
                     {expanded ? 'Hide details' : 'View details'} <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} aria-hidden />
                   </button>
                   {chosen ? (
-                    <p className="flex h-9 items-center rounded-[6px] bg-accent-soft/50 px-3 text-[13px] font-semibold text-accent-ink">Selected</p>
+                    <p className="flex h-9 items-center rounded-[8px] bg-accent-soft/50 px-3 text-[13px] font-semibold text-accent-ink">Selected</p>
                   ) : (
                     <button
                       type="button"
                       onClick={() => onChoose?.(id)}
-                      className="flex h-9 items-center justify-center rounded-[6px] border border-accent px-3.5 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-white"
+                      className="flex h-9 items-center justify-center rounded-[8px] border border-accent px-3.5 text-[13px] font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-white"
                     >
                       Choose {f.label}
                     </button>
@@ -187,7 +187,7 @@ export function EliteBanner({ input }: { input: EstimatorInput }) {
           rel="noopener noreferrer"
           data-placement="estimator-elite"
           onClick={() => track('elite_enquiry_click', { configuration: input.configuration, property: input.propertyType })}
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[6px] bg-gold px-6 text-[14.5px] font-bold text-umber shadow-lift transition-colors hover:bg-gold-ink md:mr-4"
+          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-gold px-6 text-[14.5px] font-bold text-umber shadow-lift transition-colors hover:bg-gold-ink md:mr-4"
         >
           Enquire about Elite <ArrowRight className="h-4 w-4" aria-hidden />
         </a>

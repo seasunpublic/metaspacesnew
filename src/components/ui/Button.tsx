@@ -7,7 +7,7 @@ type Variant = 'primary' | 'dark' | 'outline' | 'ghost' | 'light';
 type Size = 'md' | 'lg' | 'sm';
 
 const base =
-  'group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] font-sans font-semibold tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-300 ease-studio active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60';
+  'group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] font-sans font-semibold tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-300 ease-studio active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60';
 
 const variants: Record<Variant, string> = {
   primary: 'bg-gold text-umber hover:bg-gold-ink shadow-lift hover:shadow-soft',
