@@ -115,7 +115,7 @@ export function ProcessModel3D() {
         <div className={cn('shell flex flex-col gap-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-0', pinned ? 'h-full pb-20 pt-6 md:pb-8' : '')}>
           {/* Copy & stages */}
           <div className="relative z-10 lg:col-span-4">
-            <p className="label mb-4 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-accent" />How we work · in 3D</p>
+            <p className="label mb-4 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />How we work · in 3D</p>
             <h2 id="process-title" className="text-display-md">A simple, transparent process</h2>
             <p className="mt-4 hidden max-w-prose text-[16px] leading-relaxed text-muted sm:block">
               Four clear stages from first conversation to handing over the keys to your finished home. Scroll to watch a 2BHK go from plan to home.

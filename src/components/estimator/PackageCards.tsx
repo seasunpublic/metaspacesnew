@@ -168,7 +168,7 @@ export function EliteBanner({ input }: { input: EstimatorInput }) {
       </div>
       <div className="relative flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 md:py-6">
         <div className="min-w-0 md:max-w-[690px]">
-          <p className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-accent-soft">
+          <p className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-gold">
             <Crown className="h-4 w-4" aria-hidden /> Looking for more?
           </p>
           <h3 id="elite-title" className="mt-1.5 font-display text-[clamp(1.35rem,1.1rem+1vw,1.75rem)] font-semibold leading-tight text-canvas">
@@ -187,7 +187,7 @@ export function EliteBanner({ input }: { input: EstimatorInput }) {
           rel="noopener noreferrer"
           data-placement="estimator-elite"
           onClick={() => track('elite_enquiry_click', { configuration: input.configuration, property: input.propertyType })}
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[6px] bg-accent px-6 md:mr-4 text-[14.5px] font-bold text-white shadow-lift transition-colors hover:bg-accent-ink"
+          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[6px] bg-gold px-6 text-[14.5px] font-bold text-umber shadow-lift transition-colors hover:bg-gold-ink md:mr-4"
         >
           Enquire about Elite <ArrowRight className="h-4 w-4" aria-hidden />
         </a>

@@ -75,7 +75,7 @@ html.lenis, html.lenis body { height: auto; }
     @apply w-full rounded-[3px] border border-line bg-white/70 px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors;
   }
   .field-input:hover { border-color: var(--c-line-strong); }
-  .field-input:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgba(167, 101, 67, 0.18); }
+  .field-input:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgba(31, 47, 107, 0.18); }
   .field-input[aria-invalid='true'] { border-color: #b3261e; }
   .on-dark .field-input { @apply border-white/20 bg-white/[0.06] text-canvas placeholder:text-canvas/50; }
 

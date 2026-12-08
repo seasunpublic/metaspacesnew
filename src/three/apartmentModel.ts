@@ -19,8 +19,8 @@ const PALETTE = {
   floor: 0xe9e3d8,
   furniture: 0xd8d0c3,
   soft: 0xcfc4b3,
-  accent: 0xa76543, // Metaspaces modular units (kitchen, wardrobes, TV unit)
-  accentDark: 0x8a4e33,
+  accent: 0x1f2f6b, // Metaspaces modular units (kitchen, wardrobes, TV unit)
+  accentDark: 0x17235a,
   edge: 0x29251f,
 };
 

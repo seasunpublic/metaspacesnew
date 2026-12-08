@@ -64,7 +64,7 @@ export function CollectionScroller() {
       <div className={cn(pinned ? 'sticky top-0 flex h-screen flex-col justify-center overflow-hidden' : 'py-[var(--section-y)]')}>
         <div className="shell flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="label mb-4 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-accent" />Featured portfolio · The collection</p>
+            <p className="label mb-4 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />Featured portfolio · The collection</p>
             <h2 id="collection-title" className="text-display-lg">Every room, thoughtfully designed</h2>
           </div>
           <div role="group" aria-label="Filter projects by room" className="no-scrollbar -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:px-0">
@@ -125,7 +125,7 @@ export function CollectionScroller() {
               <span className="font-mono text-label uppercase text-accent-soft">{PROJECTS.length} projects · Bangalore</span>
               <span>
                 <span className="block font-display text-[clamp(1.8rem,1.3rem+1.2vw,2.6rem)] leading-tight">See the full gallery</span>
-                <span className="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-canvas/30 transition-colors group-hover:border-accent group-hover:bg-accent">
+                <span className="mt-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-canvas/30 transition-colors group-hover:border-gold group-hover:bg-gold group-hover:text-umber">
                   <ArrowUpRight className="h-5 w-5" aria-hidden />
                 </span>
               </span>

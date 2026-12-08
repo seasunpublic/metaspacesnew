@@ -17,7 +17,7 @@ export function SignatureProject({ slug = 'olive-tv-wall-living-room' }: { slug?
       <div className="shell">
         <Reveal className="mb-10 flex items-end justify-between gap-6">
           <div>
-            <p className="label mb-4 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-accent" />Signature project</p>
+            <p className="label mb-4 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />Signature project</p>
             <h2 id="signature-title" className="text-display-lg">From Space Planning to Complete Execution</h2>
           </div>
         </Reveal>

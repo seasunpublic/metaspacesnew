@@ -68,5 +68,5 @@ export function StepCard({ input, children, primary, onBack }: StepCardProps) {
 }
 
 export const primaryBtn = cn(
-  'inline-flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-[6px] bg-accent px-8 text-[15px] font-bold uppercase tracking-[0.06em] text-white transition-colors hover:bg-accent-ink disabled:opacity-70',
+  'inline-flex h-12 min-w-[150px] items-center justify-center gap-2 rounded-[6px] bg-gold px-8 text-[15px] font-bold uppercase tracking-[0.06em] text-umber transition-colors hover:bg-gold-ink disabled:opacity-70',
 );

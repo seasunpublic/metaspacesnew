@@ -14,6 +14,7 @@ export default {
         muted: rgb('muted'),
         accent: { DEFAULT: rgb('accent'), ink: rgb('accent-ink'), soft: rgb('accent-soft') },
         umber: rgb('umber'),
+        gold: { DEFAULT: rgb('gold'), ink: rgb('gold-ink') },
         line: 'var(--c-line)',
       },
       fontFamily: {
@@ -32,7 +33,7 @@ export default {
       },
       maxWidth: { prose: '62ch', shell: '88rem' },
       transitionTimingFunction: { studio: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      boxShadow: { soft: '0 24px 60px -32px rgba(41, 37, 31, 0.35)', lift: '0 12px 32px -18px rgba(41, 37, 31, 0.45)' },
+      boxShadow: { soft: '0 24px 60px -32px rgba(20, 27, 51, 0.35)', lift: '0 12px 32px -18px rgba(20, 27, 51, 0.45)' },
     },
   },
   plugins: [],

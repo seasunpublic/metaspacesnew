@@ -25,7 +25,7 @@ export function PageHero({ crumbs, label, title, intro, image, imageAlt = '', ac
         <div className={image ? 'shell relative z-10 py-14 lg:col-span-6 lg:max-w-none lg:py-20 lg:pl-[max(var(--gutter),calc((100vw-88rem)/2+var(--gutter)))] lg:pr-14' : 'shell py-16 md:py-24'}>
           <Breadcrumbs items={crumbs} />
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="label-accent mt-10 flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-accent" />
+            <span aria-hidden className="h-px w-8 bg-gold" />
             {label}
           </motion.p>
           <motion.h1 data-reveal initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }} className={image ? 'mt-5 text-[clamp(2.4rem,1.5rem+2.6vw,4.25rem)] leading-[1.02] tracking-[-0.015em] [overflow-wrap:anywhere]' : 'mt-5 max-w-4xl text-display-lg'}>

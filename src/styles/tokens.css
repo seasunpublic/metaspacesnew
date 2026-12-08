@@ -1,33 +1,42 @@
 /*
- * Metaspaces design tokens.
+ * Metaspaces design tokens — navy & yellow theme (from the TC Palya storefront).
+ * accent = brand navy (fills with white text, links, selected states);
+ * gold = sign yellow (primary CTAs, with navy text); accent-soft = pale yellow tint.
+ *
+ * Previous (terracotta) notes below kept for reference.
  * Brand palette from the brief. Two text tokens are darkened slightly from the brief
  * values to pass WCAG AA (4.5:1) for body-size text on the canvas:
  *   brief secondary #777168 → 4.4:1   → --c-muted #6E685F (5.0:1)
  *   brief accent    #A76543 → 4.2:1   → kept for fills/large text; --c-accent-ink #8A4E33 for small text
  */
 :root {
-  --c-canvas: #f7f5f0;
-  --c-sand: #eeeae2;
-  --c-ink: #29251f;
-  --c-muted: #6e685f;
-  --c-muted-brief: #777168;
-  --c-accent: #a76543;
-  --c-accent-ink: #8a4e33;
-  --c-accent-soft: #e9d9cc;
-  --c-umber: #302820;
+  --c-canvas: #f6f7fa;
+  --c-sand: #eceff6;
+  --c-ink: #141b33;
+  --c-muted: #5a6178;
+  --c-muted-brief: #6b7186;
+  --c-accent: #1f2f6b;
+  --c-accent-ink: #17235a;
+  --c-accent-soft: #fde9a6;
+  --c-umber: #141d47;
   --c-white: #ffffff;
-  --c-line: rgba(41, 37, 31, 0.14);
+  --c-line: rgba(20, 27, 51, 0.13);
+
+  /* Signature yellow (storefront sign) for primary calls to action — always with navy text */
+  --c-gold: #f5c518;
+  --rgb-gold: 245 197 24;
+  --rgb-gold-ink: 222 176 0;
 
   /* RGB channels so Tailwind opacity modifiers work (e.g. text-canvas/70) */
-  --rgb-canvas: 247 245 240;
-  --rgb-sand: 238 234 226;
-  --rgb-ink: 41 37 31;
-  --rgb-muted: 110 104 95;
-  --rgb-accent: 167 101 67;
-  --rgb-accent-ink: 138 78 51;
-  --rgb-accent-soft: 233 217 204;
-  --rgb-umber: 48 40 32;
-  --c-line-strong: rgba(41, 37, 31, 0.32);
+  --rgb-canvas: 246 247 250;
+  --rgb-sand: 236 239 246;
+  --rgb-ink: 20 27 51;
+  --rgb-muted: 90 97 120;
+  --rgb-accent: 31 47 107;
+  --rgb-accent-ink: 23 35 90;
+  --rgb-accent-soft: 253 233 166;
+  --rgb-umber: 20 29 71;
+  --c-line-strong: rgba(20, 27, 51, 0.3);
 
   /* Spacing scale (4px base) */
   --space-1: 0.25rem;

@@ -24,7 +24,7 @@ export function ServicesMarquee() {
           >
             {it.label}
           </Link>
-          <span aria-hidden className="h-1 w-1 rotate-45 bg-accent/80" />
+          <span aria-hidden className="h-1 w-1 rotate-45 bg-gold" />
         </li>
       ))}
     </ul>

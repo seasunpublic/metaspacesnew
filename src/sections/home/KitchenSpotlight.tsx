@@ -18,7 +18,7 @@ export function KitchenSpotlight() {
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <Reveal>
-            <p className="label mb-5 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-accent" />Modular kitchens</p>
+            <p className="label mb-5 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />Modular kitchens</p>
             <h2 id="kitchen-title" className="text-display-lg">Modular kitchens built for how Bangalore cooks</h2>
             <p className="mt-6 max-w-prose text-[17px] leading-relaxed text-muted">
               From compact apartment kitchens to spacious villa layouts, we design ergonomic work triangles, tall units and clever corner solutions — with finishes that handle daily Indian cooking.

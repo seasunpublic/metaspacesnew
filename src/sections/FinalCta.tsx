@@ -28,7 +28,7 @@ export function FinalCta({
       <div className="shell grid gap-14 py-[var(--section-y)] lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal>
-            <p className="flex items-center gap-3 font-mono text-label uppercase text-accent-soft"><span aria-hidden className="h-px w-8 bg-accent" />Free consultation</p>
+            <p className="flex items-center gap-3 font-mono text-label uppercase text-accent-soft"><span aria-hidden className="h-px w-8 bg-gold" />Free consultation</p>
             <h2 id={`cta-${source}`} className="mt-5 text-display-lg text-canvas">{title}</h2>
             <p className="mt-6 max-w-prose text-[17px] leading-relaxed text-canvas/75">{intro}</p>
           </Reveal>

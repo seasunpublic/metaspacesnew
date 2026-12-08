@@ -80,7 +80,7 @@ function FooterCol({ title, className, children }: { title: string; className?: 
 
 function SocialLink({ href, label, children, placement }: { href: string; label: string; children: React.ReactNode; placement?: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-placement={placement} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-canvas/20 text-canvas transition-colors hover:border-accent hover:bg-accent">
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-placement={placement} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-canvas/20 text-canvas transition-colors hover:border-gold hover:bg-gold hover:text-umber">
       {children}
     </a>
   );

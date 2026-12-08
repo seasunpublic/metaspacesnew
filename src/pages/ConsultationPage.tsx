@@ -33,7 +33,7 @@ export default function ConsultationPage() {
         <Breadcrumbs items={crumbs} />
         <div className="mt-10 grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="label-accent flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-accent" />Free · No obligation</p>
+            <p className="label-accent flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />Free · No obligation</p>
             <h1 className="mt-5 text-display-lg">Book your free consultation</h1>
             <p className="mt-6 max-w-prose text-[17px] leading-relaxed text-muted">
               Tell us about your home and our design expert will follow up with ideas, space planning and a transparent estimate — completely free, no obligation.

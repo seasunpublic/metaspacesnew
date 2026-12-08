@@ -27,7 +27,7 @@ export default function ContactPage() {
         <Breadcrumbs items={crumbs} />
         <div className="mt-10 grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="label-accent flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-accent" />Contact</p>
+            <p className="label-accent flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />Contact</p>
             <h1 className="mt-5 text-display-lg">Let's talk about your home</h1>
             <p className="mt-6 max-w-prose text-[17px] leading-relaxed text-muted">Call, WhatsApp, email or visit our studio. Or send the form and we'll get right back to you.</p>
 

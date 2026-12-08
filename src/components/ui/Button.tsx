@@ -10,7 +10,7 @@ const base =
   'group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] font-sans font-semibold tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-300 ease-studio active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-white hover:bg-accent-ink shadow-lift hover:shadow-soft',
+  primary: 'bg-gold text-umber hover:bg-gold-ink shadow-lift hover:shadow-soft',
   dark: 'bg-ink text-canvas hover:bg-umber',
   outline: 'border border-ink/80 text-ink hover:bg-ink hover:text-canvas',
   ghost: 'text-ink hover:text-accent-ink px-0',

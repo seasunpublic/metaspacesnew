@@ -58,7 +58,7 @@ export function HomeHero() {
         {/* Copy */}
         <div className="order-2 flex flex-col justify-between px-[var(--gutter)] pb-12 pt-10 lg:order-1 lg:py-14 lg:pl-[max(var(--gutter),calc((100vw-88rem)/2+var(--gutter)))] lg:pr-12">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="label-accent flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-accent" />
+            <span aria-hidden className="h-px w-8 bg-gold" />
             Premium Home Interiors · Bangalore
           </motion.p>
 

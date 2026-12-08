@@ -11,7 +11,7 @@ export function BrandIntro() {
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6 lg:pr-8">
           <Reveal>
-            <p className="label mb-5 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-accent" />Designed around your lifestyle</p>
+            <p className="label mb-5 flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold" />Designed around your lifestyle</p>
             <h2 id="intro-title" className="text-display-lg">Premium Home Interiors, <em className="not-italic text-accent-ink">Tailored to You.</em></h2>
           </Reveal>
           <Reveal delay={0.1} className="mt-8 space-y-5 text-[17px] leading-relaxed text-muted">
