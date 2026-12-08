@@ -263,3 +263,26 @@ export function packageSplits(input: EstimatorInput, pricing: PricingConfig = PR
   }
   return out;
 }
+
+/**
+ * Spaces-step toggle. "Complete Home Interiors" selects every core room as one package;
+ * unticking any of those rooms drops the package (and its saving) but keeps the other
+ * rooms selected individually. Selecting all core rooms again restores the package.
+ */
+export function toggleSpaceSelection(spaces: readonly SpaceId[], id: SpaceId, configuration: ConfigurationId | undefined, pricing: PricingConfig = PRICING): SpaceId[] {
+  const core = configuration ? completeHomeSpaces(configuration, pricing) : [];
+  const hasPackage = spaces.includes('completeHome');
+  let next: SpaceId[];
+  if (id === 'completeHome') {
+    next = hasPackage ? spaces.filter((s) => s !== 'completeHome' && !core.includes(s)) : [...spaces.filter((s) => !core.includes(s)), 'completeHome'];
+  } else if (hasPackage && core.includes(id)) {
+    next = [...spaces.filter((s) => s !== 'completeHome'), ...core.filter((s) => s !== id)];
+  } else {
+    next = spaces.includes(id) ? spaces.filter((s) => s !== id) : [...spaces, id];
+  }
+  next = unique(next);
+  if (core.length && !next.includes('completeHome') && core.every((s) => next.includes(s))) {
+    next = [...next.filter((s) => !core.includes(s)), 'completeHome'];
+  }
+  return next;
+}

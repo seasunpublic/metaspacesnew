@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import type { ConfigurationId, FeatureId, FinishId, PropertyTypeId, SpaceId } from '../config/pricing';
-import { calculateEstimate, isSpaceAvailable, normalizeSpaces, spaceQuantity, validateCarpetArea, type EstimatorErrors, type EstimatorInput } from '../utils/estimator';
+import { calculateEstimate, isSpaceAvailable, normalizeSpaces, toggleSpaceSelection, spaceQuantity, validateCarpetArea, type EstimatorErrors, type EstimatorInput } from '../utils/estimator';
 import { track } from '../services/analytics';
 
 /**
@@ -79,13 +79,8 @@ function reducer(state: State, a: Action): State {
       return { ...state, ...start, areaText: a.text, input: { ...state.input, carpetArea: parseArea(a.text) } };
     case 'setFinish':
       return { ...state, ...start, input: { ...state.input, finish: a.value } };
-    case 'toggleSpace': {
-      const has = state.input.spaces.includes(a.value);
-      let spaces = has ? state.input.spaces.filter((s) => s !== a.value) : [...state.input.spaces, a.value];
-      // Selecting Complete Home replaces the individual rooms it covers.
-      if (!has && a.value === 'completeHome' && state.input.configuration) spaces = normalizeSpaces(spaces, state.input.configuration);
-      return { ...state, ...start, input: { ...state.input, spaces } };
-    }
+    case 'toggleSpace':
+      return { ...state, ...start, input: { ...state.input, spaces: toggleSpaceSelection(state.input.spaces, a.value, state.input.configuration) } };
     case 'toggleFeature': {
       const has = state.input.features.includes(a.value);
       return { ...state, ...start, input: { ...state.input, features: has ? state.input.features.filter((f) => f !== a.value) : [...state.input.features, a.value] } };

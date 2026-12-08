@@ -158,3 +158,28 @@ describe('package splits (three finish tiers side by side)', () => {
     expect(packageSplits({ spaces: [], features: [] })).toBeNull();
   });
 });
+
+describe('spaces toggle with Complete Home Interiors', () => {
+  it('lets a visitor untick a package room and keeps the rest', async () => {
+    const { toggleSpaceSelection, completeHomeSpaces } = await import('./estimator');
+    let s = toggleSpaceSelection(['studyArea'], 'completeHome', '3bhk');
+    expect(s.sort()).toEqual(['completeHome', 'studyArea']);
+    s = toggleSpaceSelection(s, 'poojaUnit', '3bhk');
+    expect(s).not.toContain('completeHome');
+    expect(s).not.toContain('poojaUnit');
+    expect(s).toContain('studyArea');
+    expect(s.sort()).toEqual([...completeHomeSpaces('3bhk').filter((x) => x !== 'poojaUnit'), 'studyArea'].sort());
+    // ticking it again restores the package
+    s = toggleSpaceSelection(s, 'poojaUnit', '3bhk');
+    expect(s.sort()).toEqual(['completeHome', 'studyArea']);
+    // unticking the package clears its rooms but keeps extras
+    expect(toggleSpaceSelection(s, 'completeHome', '3bhk')).toEqual(['studyArea']);
+  });
+  it('prices individually (no package saving) once a room is removed', async () => {
+    const { toggleSpaceSelection } = await import('./estimator');
+    const pkg = ok({ configuration: '3bhk', spaces: ['completeHome'] });
+    const partial = ok({ configuration: '3bhk', spaces: toggleSpaceSelection(['completeHome'], 'poojaUnit', '3bhk') });
+    expect(partial.lines.some((l) => l.id === 'completeHome')).toBe(false);
+    expect(partial.max).toBeLessThan(pkg.max * 1.06);
+  });
+});

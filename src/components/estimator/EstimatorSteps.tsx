@@ -152,10 +152,10 @@ export function SpacesStep({ input, dispatch, error }: StepProps) {
               name="spaces"
               value={id}
               checked={inPackage || input.spaces.includes(id)}
-              disabled={!available || inPackage}
+              disabled={!available}
               onChange={() => dispatch({ type: 'toggleSpace', value: id })}
-              title={!available ? `Not applicable to a ${cfg ? PRICING.configurations[cfg].label : ''}` : inPackage ? 'Included in Complete Home Interiors' : PRICING.spaces[id].description}
-              className={cn('min-h-[40px] [&_span]:text-[13px]', inPackage && 'opacity-80')}
+              title={!available ? `Not applicable to a ${cfg ? PRICING.configurations[cfg].label : ''}` : PRICING.spaces[id].description}
+              className="min-h-[40px] [&_span]:text-[13px]"
             >
               {PRICING.spaces[id].label}
               {qty > 1 && available ? ` ×${qty}` : ''}
