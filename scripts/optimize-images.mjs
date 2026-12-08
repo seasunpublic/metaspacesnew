@@ -93,7 +93,7 @@ async function main() {
   // Logo: dark-ink original for light surfaces, and a light-ink variant for dark surfaces.
   const logo = sharp(path.join(SRC, 'logo.png')).trim();
   await logo.clone().resize({ width: 480 }).webp({ quality: 90 }).toFile(path.join(OUT, 'logo.webp'));
-  await logo.clone().resize({ width: 480 }).png({ compressionLevel: 9 }).toFile(path.join(OUT, 'logo.png'));
+  await logo.clone().resize({ width: 960 }).png({ compressionLevel: 9 }).toFile(path.join(OUT, 'logo.png')); // email / schema; the site itself uses public/images/logo.svg
   const { data, info } = await sharp(path.join(SRC, 'logo.png')).trim().resize({ width: 480 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let i = 0; i < data.length; i += 4) {
     const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
