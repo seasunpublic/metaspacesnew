@@ -60,7 +60,7 @@ export function Header() {
           <div className="flex items-center gap-2 md:gap-3">
             <Link
               to={ESTIMATOR_PATH}
-              className="hidden items-center gap-2 rounded-[3px] px-3 py-2 text-[14px] font-semibold text-ink transition-colors hover:text-accent-ink lg:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-[3px] bg-gold px-4 text-[14px] font-bold text-umber shadow-lift transition-colors hover:bg-gold-ink lg:inline-flex"
             >
               <span className="relative flex h-2 w-2" aria-hidden>
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:animate-none" />
@@ -72,7 +72,7 @@ export function Header() {
               <Phone className="h-4 w-4" aria-hidden />
               <span className="hidden 2xl:inline">{SITE.phoneShort}</span>
             </a>
-            <ButtonLink to={CONSULTATION_PATH} size="sm" className="hidden sm:inline-flex">
+            <ButtonLink to={CONSULTATION_PATH} size="sm" variant="outline" className="hidden border-ink/20 bg-white sm:inline-flex">
               Book Free Consultation
             </ButtonLink>
             <button
