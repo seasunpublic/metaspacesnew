@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Star } from 'lucide-react';
 import { Picture } from '../../components/ui/Picture';
 import { ButtonLink } from '../../components/ui/Button';
 import { DimensionRule } from '../../components/ui/DimensionRule';
@@ -31,17 +30,6 @@ export function HomeHero() {
           <motion.div className="absolute inset-0 will-change-transform" style={{ y: imgY, scale: imgScale }}>
             <Picture image={HERO_IMAGE} alt="Warm, light-filled living room with a walnut and white TV unit designed by Metaspaces in Bangalore" sizes={HERO_SIZES} priority fill className="absolute inset-0" />
           </motion.div>
-          <a
-            href={SITE.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-canvas/90 px-3.5 py-2 text-[12.5px] font-semibold text-ink shadow-lift backdrop-blur transition-colors hover:bg-canvas lg:right-6 lg:top-6"
-            aria-label={`Rated ${SITE.googleReviews.rating} out of 5 from ${SITE.googleReviews.count} Google reviews`}
-          >
-            <Star className="h-3.5 w-3.5 fill-accent text-accent" aria-hidden />
-            {SITE.googleReviews.rating}
-            <span className="font-normal text-muted">· {SITE.googleReviews.count} Google reviews</span>
-          </a>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-umber/40 via-transparent to-transparent lg:bg-gradient-to-r lg:from-canvas/10" />
           <motion.div
             aria-hidden
