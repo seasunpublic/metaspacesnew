@@ -172,7 +172,7 @@ export function useEstimator() {
     if (state.step === 0) track('estimator_start');
     // A visitor who already shared details goes straight to the (recalculated) estimate.
     const to = (state.step === LAST_QUESTION && state.unlocked ? RESULT_STEP : Math.min(DETAILS_STEP, state.step + 1)) as StepIndex;
-    track('estimator_step', { step: STEPS[to] });
+    track('estimator_step', { step: STEPS[to], step_number: to + 1 });
     dispatch({ type: 'goto', step: to });
     return true;
   }, [state.step, state.unlocked, stepErrors]);
@@ -206,5 +206,5 @@ export function useEstimator() {
   );
   const goto = useCallback((step: StepIndex) => canReach(step) && dispatch({ type: 'goto', step }), [canReach]);
 
-  return { state, dispatch, errors, outcome, next, back, goto, canReach, unlock };
+  return { state, dispatch, errors, outcome, next, back, goto, canReach, unlock, stepErrors };
 }

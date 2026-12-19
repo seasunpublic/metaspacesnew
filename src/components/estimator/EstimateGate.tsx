@@ -2,7 +2,9 @@ import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, Loader2 } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { AlertCircle, Loader2, Lock } from 'lucide-react';
+import { ESTIMATOR_FLOW } from '../../config/estimatorFlow';
 import { POSSESSION_OPTIONS, estimateGateSchema, type EstimateGateFields } from '../../services/leadSchema';
 import { LeadSubmitError, newIdempotencyKey, submitLead } from '../../services/leads';
 import { track } from '../../services/analytics';
@@ -11,7 +13,7 @@ import type { EstimateResult, EstimatorInput } from '../../utils/estimator';
 import { estimateDetails, estimateSummary } from '../../utils/estimateSummary';
 import type { UnlockedContact } from '../../hooks/useEstimator';
 import { describedBy } from '../forms/Field';
-import { StepCard, primaryBtn } from './StepCard';
+import { StepCard, StepQuestion, primaryBtn } from './StepCard';
 import { cn } from '../../utils/cn';
 
 const PROPERTY_TO_FORM = { apartment: 'Apartment', independent: 'Independent House', villa: 'Villa' } as const;
@@ -30,6 +32,7 @@ interface Props {
   result: EstimateResult;
   onUnlocked: (contact: Omit<UnlockedContact, 'sentFor'>) => void;
   onBack: () => void;
+  checklist: ReactNode;
 }
 
 const small = 'field-input min-w-0 !px-2.5 !py-2 !text-[14px] sm:!px-4';
@@ -48,7 +51,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 /**
  * Step 5 — Your details. The estimate is revealed only after the server has stored the lead.
  */
-export function EstimateGate({ input, result, onUnlocked, onBack }: Props) {
+export function EstimateGate({ input, result, onUnlocked, onBack, checklist }: Props) {
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
   const formId = id('form');
@@ -82,7 +85,7 @@ export function EstimateGate({ input, result, onUnlocked, onBack }: Props) {
           estimate: { summary: estimateSummary(input, result), min: result.min, max: result.max, details: estimateDetails(input, result) },
         },
       );
-      track('estimate_enquiry_submit', { form_source: 'estimator', location: values.location, possession: values.possession });
+      track('estimate_enquiry_submit', { form_source: 'estimator', location: values.location, possession: values.possession, event_id: key.current });
       onUnlocked({ name: values.name, email: values.email ?? '', phone: values.phone, location: values.location, possession: values.possession, emailed: res.emailed !== false });
     } catch (err) {
       const e = err instanceof LeadSubmitError ? err : new LeadSubmitError('We could not prepare your estimate. Please try again.');
@@ -90,20 +93,29 @@ export function EstimateGate({ input, result, onUnlocked, onBack }: Props) {
       if (e.fields) for (const [k, m] of Object.entries(e.fields)) if (m?.[0]) setError(k as keyof EstimateGateFields, { message: m[0] });
       setSending(false);
     }
+  }, (invalid) => {
+    // Which fields stop people — visible in GA4 / Meta as estimator_form_error.
+    track('estimator_form_error', { fields: Object.keys(invalid).sort().join(',') });
   });
 
   return (
     <StepCard
-      input={input}
+      checklist={checklist}
       onBack={onBack}
+      footnote={ESTIMATOR_FLOW.reassurance}
       primary={
         <button type="submit" form={formId} disabled={sending} aria-busy={sending} className={primaryBtn}>
-          {sending ? (<><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Please wait…</>) : 'Get estimate'}
+          {sending ? (<><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Please wait…</>) : ESTIMATOR_FLOW.buttons.submit}
         </button>
       }
     >
       <form id={formId} noValidate onSubmit={onSubmit} className="relative" aria-describedby={serverError ? id('server') : undefined}>
-        <p className="mb-2.5 text-[17px] font-semibold sm:mb-3 sm:text-[18px]">Your details</p>
+        <StepQuestion step={4} as="h2" />
+        <div aria-hidden className="mb-3.5 flex items-center gap-2.5 rounded-[10px] border border-dashed border-accent/30 bg-accent-soft/40 px-3.5 py-2.5">
+          <Lock className="h-4 w-4 shrink-0 text-accent" />
+          <span className="whitespace-nowrap text-[13px] font-semibold text-accent-ink">Your range</span>
+          <span className="select-none whitespace-nowrap font-display text-[15px] font-bold tracking-wide text-accent blur-[3px] sm:text-[17px]">₹ ●●.● L – ●●.● L</span>
+        </div>
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor={id('website')}>Website</label>
           <input ref={honeypot} id={id('website')} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />

@@ -38,6 +38,9 @@ jobs:
           VITE_SITE_URL: https://metaspaces.in
           # Meta dataset "Metaspaces Website" (public ID). Production only, so previews never count.
           VITE_META_PIXEL_ID: '1752049742949955'
+          # Optional: GA4 / GTM IDs from GitHub → Settings → Secrets and variables → Actions → Variables.
+          VITE_GA4_ID: ${{ vars.GA4_ID }}
+          VITE_GTM_ID: ${{ vars.GTM_ID }}
 
       - name: Package for public_html
         run: |
