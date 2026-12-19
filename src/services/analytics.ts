@@ -16,6 +16,8 @@ export type AnalyticsEvent =
   | 'estimator_start'
   | 'estimator_step'
   | 'estimator_complete'
+  | 'estimator_view'
+  | 'estimator_form_error'
   | 'elite_enquiry_click'
   | 'estimate_popup_view'
   | 'estimate_popup_click'
@@ -46,16 +48,46 @@ const META_EVENTS: Partial<Record<AnalyticsEvent, string>> = {
   estimator_complete: 'CustomizeProduct',
 };
 
+/**
+ * Funnel events sent to Meta as custom events, so Events Manager / Ads Manager can show
+ * how many visitors reach each estimator step (create Custom Conversions from them).
+ */
+const META_CUSTOM: Partial<Record<AnalyticsEvent, string>> = {
+  estimator_view: 'EstimatorView',
+  estimator_start: 'EstimatorStart',
+  estimator_step: 'EstimatorStep',
+  estimator_form_error: 'EstimatorFormError',
+};
+
+/**
+ * Vendor scripts load only after idle/first interaction, so events fired earlier (e.g.
+ * the estimator page view) are held here and replayed once gtag / fbq exist.
+ */
+let pending: Array<() => void> = [];
+const vendorsReady = () => loaded;
+
 export function track(event: AnalyticsEvent, params: Params = {}) {
   if (typeof window === 'undefined') return;
   const payload = { ...params, page_path: window.location.pathname };
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...payload });
-  if (ENV.ga4Id && window.gtag) window.gtag('event', event, payload);
-  const metaEvent = META_EVENTS[event];
-  if (ENV.metaPixelId && window.fbq && metaEvent) window.fbq('track', metaEvent, { content_name: event, ...params });
-  if (window.oaiq && metaEvent === 'Lead') window.oaiq('measure', 'lead_created', { type: 'customer_action' });
+  const send = () => {
+    if (ENV.ga4Id && window.gtag) window.gtag('event', event, payload);
+    if (!ENV.metaPixelId || !window.fbq) return;
+    // event_id lets Meta de-duplicate against a future Conversions API (server) event.
+    const { event_id, ...rest } = params;
+    const opts = event_id ? { eventID: String(event_id) } : undefined;
+    const metaEvent = META_EVENTS[event];
+    if (metaEvent) window.fbq('track', metaEvent, { content_name: event, ...rest }, opts);
+    const custom = META_CUSTOM[event];
+    if (custom) window.fbq('trackCustom', custom, rest, opts);
+  };
   if (import.meta.env.DEV) console.info('[analytics]', event, payload);
+  // ChatGPT Ads pixel (index.html, live domain only) counts leads straight away.
+  if (window.oaiq && META_EVENTS[event] === 'Lead') window.oaiq('measure', 'lead_created', { type: 'customer_action' });
+  if (!ENV.ga4Id && !ENV.metaPixelId) return;
+  if (vendorsReady()) send();
+  else pending.push(send);
 }
 
 export function trackPageView(path: string) {
@@ -109,6 +141,9 @@ function loadVendors() {
     window.fbq('init', ENV.metaPixelId);
     window.fbq('track', 'PageView');
   }
+  const queued = pending;
+  pending = [];
+  queued.forEach((f) => f());
 }
 
 /** Defer vendor scripts until idle or first interaction (whichever comes first). */

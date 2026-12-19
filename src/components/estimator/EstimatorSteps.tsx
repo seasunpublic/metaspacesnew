@@ -5,6 +5,7 @@ import { completeHomeSpaces, isSpaceAvailable, spaceQuantity, type EstimatorErro
 import { getService } from '../../data/services';
 import type { EstimatorAction } from '../../hooks/useEstimator';
 import { cn } from '../../utils/cn';
+import { StepQuestion } from './StepCard';
 
 interface StepProps {
   input: EstimatorInput;
@@ -27,11 +28,6 @@ export function StepError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-/** Group heading, like HomeLane's "Your floorplan" / "Purpose". */
-function Title({ children }: { children: ReactNode }) {
-  return <legend className="mb-4 text-[17px] font-semibold text-ink sm:text-[18px]">{children}</legend>;
-}
-
 interface OptionProps {
   type: 'radio' | 'checkbox';
   name: string;
@@ -51,7 +47,7 @@ export function Option({ type, name, value, checked, onChange, children, sub, di
     <label
       title={title}
       className={cn(
-        'flex min-h-[44px] cursor-pointer select-none flex-col items-center justify-center rounded-[8px] border px-2 py-1.5 text-center leading-tight transition-colors duration-150',
+        'flex min-h-[48px] cursor-pointer select-none flex-col items-center justify-center rounded-[8px] border px-2 py-1.5 text-center leading-tight transition-colors duration-150',
         checked ? 'border-accent bg-accent text-white' : disabled ? 'border-line bg-sand/50 text-muted/60' : 'border-accent/70 bg-white text-accent-ink hover:bg-accent-soft/40',
         disabled && 'cursor-default',
         'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
@@ -68,7 +64,7 @@ export function Option({ type, name, value, checked, onChange, children, sub, di
 export function PropertyStep({ input, dispatch, error }: StepProps) {
   return (
     <fieldset aria-describedby={error ? 'err-property' : undefined}>
-      <Title>Your property type</Title>
+      <StepQuestion step={0} />
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         {(Object.keys(PRICING.propertyTypes) as PropertyTypeId[]).map((id) => (
           <Option key={id} type="radio" name="propertyType" value={id} checked={input.propertyType === id} onChange={() => dispatch({ type: 'setProperty', value: id })}>
@@ -76,7 +72,6 @@ export function PropertyStep({ input, dispatch, error }: StepProps) {
           </Option>
         ))}
       </div>
-      <p className="mt-4 min-h-[1.4em] text-[13.5px] text-muted">{input.propertyType ? PRICING.propertyTypes[input.propertyType].description : 'This helps us account for room sizes and site logistics.'}</p>
       <StepError id="err-property" message={error} />
     </fieldset>
   );
@@ -85,7 +80,7 @@ export function PropertyStep({ input, dispatch, error }: StepProps) {
 export function ConfigurationStep({ input, dispatch, error }: StepProps) {
   return (
     <fieldset aria-describedby={error ? 'err-config' : undefined}>
-      <Title>Your home size</Title>
+      <StepQuestion step={1} />
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {(Object.keys(PRICING.configurations) as ConfigurationId[]).map((id) => {
           const c = PRICING.configurations[id];
@@ -105,7 +100,7 @@ export function FinishStep({ input, dispatch, error }: StepProps) {
   const sel = input.finish ? PRICING.finishes[input.finish] : undefined;
   return (
     <fieldset aria-describedby={error ? 'err-finish' : 'finish-note'}>
-      <Title>Your finish</Title>
+      <StepQuestion step={2} />
       <div className="grid grid-cols-3 gap-3">
         {(Object.keys(PRICING.finishes) as FinishId[]).map((id) => (
           <Option key={id} type="radio" name="finish" value={id} checked={input.finish === id} onChange={() => dispatch({ type: 'setFinish', value: id })} sub={KITCHEN_FROM[id] ? `Kitchens from ${KITCHEN_FROM[id]}` : undefined} className="min-h-[56px]">
@@ -128,7 +123,7 @@ export function SpacesStep({ input, dispatch, error }: StepProps) {
   const ids = (Object.keys(PRICING.spaces) as SpaceId[]).filter((s) => s !== 'completeHome');
   return (
     <fieldset aria-describedby={error ? 'err-spaces' : undefined}>
-      <Title>Spaces to design</Title>
+      <StepQuestion step={3} />
       <Option
         type="checkbox"
         name="spaces"

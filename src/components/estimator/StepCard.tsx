@@ -1,68 +1,76 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { PRICING, type SpaceId } from '../../config/pricing';
-import type { EstimatorInput } from '../../utils/estimator';
-import { IsoHome, type IsoRoom } from './IsoHome';
+import { ESTIMATOR_FLOW } from '../../config/estimatorFlow';
+import { whatsappUrl } from '../../services/whatsapp';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { cn } from '../../utils/cn';
 
-const ROOM_OF: Partial<Record<SpaceId, IsoRoom[]>> = {
-  completeHome: ['kitchen', 'living', 'bedrooms'],
-  kitchen: ['kitchen'],
-  living: ['living'],
-  tvUnit: ['living'],
-  dining: ['living'],
-  poojaUnit: ['living'],
-  falseCeiling: ['living'],
-  masterBedroom: ['bedrooms'],
-  kidsBedroom: ['bedrooms'],
-  additionalBedroom: ['bedrooms'],
-  wardrobes: ['bedrooms'],
-  studyArea: ['bedrooms'],
-};
-
 interface StepCardProps {
-  input: EstimatorInput;
-  /** Left side: the question(s) for this step. */
+  /** The step checklist (desktop sidebar / mobile progress + answer chips). */
+  checklist: ReactNode;
+  /** The question(s) for this step. */
   children: ReactNode;
-  /** The NEXT / GET ESTIMATE button under the card. */
-  primary: ReactNode;
+  /** The NEXT / SHOW MY ESTIMATE button under the card. */
+  primary?: ReactNode;
   onBack?: () => void;
+  /** Small line under the button (e.g. "Free, no obligation"). */
+  footnote?: ReactNode;
 }
 
 /**
- * HomeLane-style estimator card: options on the left, an illustration on the right,
- * the main button underneath. Same size for every step so nothing jumps or scrolls.
+ * Estimator card: the checklist of steps on the left (ticks, answers, Edit links) and the
+ * current question on the right. Same height for every step so nothing jumps or scrolls.
  */
-export function StepCard({ input, children, primary, onBack }: StepCardProps) {
-  const highlight = Array.from(new Set(input.spaces.flatMap((s) => ROOM_OF[s] ?? [])));
-  const chips = [
-    input.propertyType && PRICING.propertyTypes[input.propertyType].label,
-    input.configuration && PRICING.configurations[input.configuration].label,
-    input.finish && PRICING.finishes[input.finish].label,
-  ].filter(Boolean) as string[];
-
+export function StepCard({ checklist, children, primary, onBack, footnote }: StepCardProps) {
   return (
     <>
-      <div className="overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_1px_2px_rgba(41,37,31,0.04)] lg:grid lg:min-h-[372px] lg:grid-cols-2">
+      <div className="overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_1px_2px_rgba(41,37,31,0.04)] lg:grid lg:min-h-[392px] lg:grid-cols-[250px_1fr]">
+        <div className="border-b border-line px-4 pb-3 pt-4 sm:px-7 lg:border-b-0 lg:border-r lg:bg-canvas/60 lg:px-6 lg:py-7">{checklist}</div>
         <div className="p-4 sm:p-7">{children}</div>
-        <div className="relative hidden flex-col items-center justify-between border-l border-line px-6 pb-5 pt-4 lg:flex">
-          <IsoHome highlight={highlight} className="h-[250px] w-full max-w-[400px]" />
-          {chips.length > 0 && (
-            <ul className="absolute left-5 top-4 flex gap-1.5" aria-label="Your selections">
-              {chips.map((c) => <li key={c} className="rounded-full bg-sand px-2.5 py-0.5 text-[11.5px] font-semibold text-accent-ink">{c}</li>)}
-            </ul>
+      </div>
+      {(primary || onBack) && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {primary}
+          {onBack && (
+            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-[14px] font-semibold text-accent-ink hover:underline">
+              <ArrowLeft className="h-4 w-4" aria-hidden /> {ESTIMATOR_FLOW.buttons.back}
+            </button>
           )}
-          <p className="text-[15px] tracking-[0.06em] text-muted/60">Your Vision. Your Home. Metaspaces.</p>
+          <WhatsAppNudge className="ml-auto hidden sm:inline-flex" />
         </div>
-      </div>
-      <div className="mt-4 flex items-center gap-5">
-        {primary}
-        {onBack && (
-          <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-[14px] font-semibold text-accent-ink hover:underline">
-            <ArrowLeft className="h-4 w-4" aria-hidden /> Back
-          </button>
-        )}
-      </div>
+      )}
+      {footnote && <p className="mt-2.5 text-[12.5px] text-muted">{footnote}</p>}
+      <WhatsAppNudge className="mt-3 sm:hidden" />
+    </>
+  );
+}
+
+/** "Prefer to talk? WhatsApp us" — for visitors who won't fill a form. Tracked as whatsapp_click. */
+export function WhatsAppNudge({ className }: { className?: string }) {
+  return (
+    <p className={cn('inline-flex items-center gap-1.5 text-[13.5px] text-muted', className)}>
+      {ESTIMATOR_FLOW.whatsappPrompt}
+      <a
+        href={whatsappUrl(ESTIMATOR_FLOW.whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-placement="estimator-step"
+        className="inline-flex items-center gap-1 font-bold text-[#187247] hover:underline"
+      >
+        <WhatsAppIcon className="h-4 w-4" /> {ESTIMATOR_FLOW.whatsappLabel}
+      </a>
+    </p>
+  );
+}
+
+/** Question heading + helper line for a step, from src/config/estimatorFlow.ts. */
+export function StepQuestion({ step, as = 'legend' }: { step: number; as?: 'legend' | 'h2' }) {
+  const s = ESTIMATOR_FLOW.stages[step];
+  const Tag = as;
+  return (
+    <>
+      <Tag className="text-[18px] font-semibold leading-tight text-ink sm:text-[20px]">{s.question}</Tag>
+      {s.hint && <p className="mb-4 mt-1 text-[13.5px] text-muted">{s.hint}</p>}
     </>
   );
 }

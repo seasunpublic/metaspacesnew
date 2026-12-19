@@ -42,6 +42,8 @@ Never edit or push to `production` or `gh-pages` by hand — they are generated.
 | Navigation & footer links | `src/data/navigation.ts` |
 | **Estimator prices (only place to change rates)** | `src/config/pricing.ts` |
 | Estimator maths (pure, tested) | `src/utils/estimator.ts` + `estimator.test.ts` |
+| **Estimator wording** (checklist step names, questions, hints, buttons, trust points) | `src/config/estimatorFlow.ts` |
+| Tracking IDs for the live site | Meta Pixel (dataset "Metaspaces Website") is set in `.github/workflows/release.yml`; GA4 / GTM come from GitHub repo → Settings → Secrets and variables → Actions → **Variables** `GA4_ID`, `GTM_ID` |
 | Homepage section order | `src/pages/HomePage.tsx` |
 | Colours, spacing tokens | `src/styles/tokens.css`, `tailwind.config.js` |
 | Fonts (rounded: Quicksand headings, Nunito text) | `index.html` (Google Fonts link), `tailwind.config.js` |
@@ -67,6 +69,9 @@ Images: put originals in `assets-src/`, register them in `scripts/optimize-image
   Your details → Estimate. Keep it compact: one card at the top of the page, each step swaps in place,
   no scrolling. Lead-gated: full name, phone, property location, "how soon do you need to start"
   and consent before the estimate is shown; email is optional (when given, the estimate is emailed).
+  Layout: checklist of steps on the left (tick + answer + Edit), question on the right; single-choice
+  steps auto-advance on tap. Funnel events: `estimator_view` → `estimator_start` → `estimator_step`
+  (`step_number` 2–5) → `estimator_form_error` / `estimate_enquiry_submit` (Meta `Lead`).
 - Accessibility: every image needs meaningful `alt`; keep keyboard/focus behaviour; respect
   reduced motion (animations go through framer-motion `MotionConfig reducedMotion="user"`).
 - Performance: hero image stays the first thing loaded; heavy code (Three.js, Lenis) stays lazy.
