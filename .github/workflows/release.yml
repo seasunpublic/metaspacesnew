@@ -36,6 +36,8 @@ jobs:
         run: npm run build
         env:
           VITE_SITE_URL: https://metaspaces.in
+          # Meta dataset "Metaspaces Website" (public ID). Production only, so previews never count.
+          VITE_META_PIXEL_ID: '1752049742949955'
 
       - name: Package for public_html
         run: |

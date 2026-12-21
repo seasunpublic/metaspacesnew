@@ -29,7 +29,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean; version?: string; callMethod?: (...a: unknown[]) => void; push?: unknown };
+    fbq?: ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean; version?: string; callMethod?: (...a: unknown[]) => void; push?: unknown; disablePushState?: boolean };
     _fbq?: unknown;
     /** ChatGPT Ads pixel, installed in index.html on the live domain only. */
     oaiq?: (...args: unknown[]) => void;
@@ -101,6 +101,8 @@ function loadVendors() {
     fbq.loaded = true;
     fbq.version = '2.0';
     fbq.push = fbq;
+    // Page changes are sent by trackPageView; stop Meta's script from sending them a second time.
+    fbq.disablePushState = true;
     window.fbq = fbq;
     window._fbq = fbq;
     inject('https://connect.facebook.net/en_US/fbevents.js');
