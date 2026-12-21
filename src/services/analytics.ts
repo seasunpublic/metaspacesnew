@@ -31,6 +31,8 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     fbq?: ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean; version?: string; callMethod?: (...a: unknown[]) => void; push?: unknown };
     _fbq?: unknown;
+    /** ChatGPT Ads pixel, installed in index.html on the live domain only. */
+    oaiq?: (...args: unknown[]) => void;
   }
 }
 
@@ -52,6 +54,7 @@ export function track(event: AnalyticsEvent, params: Params = {}) {
   if (ENV.ga4Id && window.gtag) window.gtag('event', event, payload);
   const metaEvent = META_EVENTS[event];
   if (ENV.metaPixelId && window.fbq && metaEvent) window.fbq('track', metaEvent, { content_name: event, ...params });
+  if (window.oaiq && metaEvent === 'Lead') window.oaiq('measure', 'lead_created', { type: 'customer_action' });
   if (import.meta.env.DEV) console.info('[analytics]', event, payload);
 }
 

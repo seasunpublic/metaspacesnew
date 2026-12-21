@@ -23,6 +23,7 @@ const PRIVACY: { h: string; p: (string | JSX.Element)[] }[] = [
       'If you use the Interior Price Estimator, we ask for your name, email, phone number and property location before showing your estimate. We receive the selections you made and the indicative estimate, email a copy of the estimate to the address you give, and share it with our designer so they can prepare for the conversation.',
       'We record which page and form the enquiry came from and, where present, campaign parameters in the link you followed (for example utm_source), so we know how people find us.',
       'If analytics are enabled, Google Analytics / Google Tag Manager and Meta Pixel may collect information about your device and how you use the site through cookies or similar technologies.',
+      'We use the OpenAI (ChatGPT Ads) measurement pixel to learn whether visitors who come from our ads in ChatGPT send us an enquiry. It may use cookies or similar technologies.',
     ],
   },
   {

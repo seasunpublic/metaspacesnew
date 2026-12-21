@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- ChatGPT Ads (OpenAI) Measurement Pixel: live site only, so previews and local
+         testing never count. Loaded here, not deferred, so the ad click reference in the
+         landing URL is captured. Leads are sent from src/services/analytics.ts. -->
+    <script>
+      if (/^(www\.)?metaspaces\.in$/.test(location.hostname)) {
+        (function (w, d, s, u) {
+          if (w.oaiq) return;
+          var q = function () { q.q.push(arguments); };
+          q.q = [];
+          w.oaiq = q;
+          var js = d.createElement(s);
+          js.async = true;
+          js.src = u;
+          var f = d.getElementsByTagName(s)[0];
+          f.parentNode.insertBefore(js, f);
+        })(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+        oaiq('init', { pixelId: '3Z4tdkhemJKVW4cdhFi8yT' });
+      }
+    </script>
     <meta name="theme-color" content="#F7F5F0" />
     <meta name="author" content="Metaspaces — Seasun Group" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
