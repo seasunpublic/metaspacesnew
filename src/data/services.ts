@@ -187,8 +187,8 @@ export const SERVICES: Service[] = [
       heading: '2BHK & 3BHK interior pricing in Bangalore',
       text: 'Indicative ranges to help you plan. Final pricing is itemized after a free consultation and site measurement.',
       packages: [
-        { name: '2BHK Essential', price: '₹4L', priceNote: '– ₹6L', items: ['Modular kitchen', '2 wardrobes', 'TV unit & basic ceiling', 'Core lighting'] },
-        { name: '3BHK Premium', price: '₹7L', priceNote: '– ₹12L', featured: true, items: ['Premium modular kitchen', '3 wardrobes', 'Living + dining + ceiling', 'Layered lighting & decor'] },
+        { name: '2BHK Essential', price: '₹3.1L', priceNote: '– ₹6.65L', items: ['Modular kitchen', '2 wardrobes', 'TV unit & basic ceiling', 'Core lighting'] },
+        { name: '3BHK Premium', price: '₹9L', priceNote: '– ₹18.9L', featured: true, items: ['Premium modular kitchen', '3 wardrobes', 'Living + dining + ceiling', 'Layered lighting & decor'] },
         { name: 'Villa / Luxe', price: 'Custom', items: ['Bespoke design language', 'Island kitchen & walk-ins', 'Designer ceilings & lighting', 'Curated loose furniture'] },
       ],
     },

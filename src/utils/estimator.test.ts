@@ -97,14 +97,28 @@ describe('calculation', () => {
     expect(pkgPlusDupes.max).toBe(pkg.max);
   });
   it('lands near the ranges published on metaspaces.in', () => {
-    // 2BHK Essential full home: site says ₹4L – ₹6L
+    // 2BHK Essential full home: site says ₹3.1L – ₹6.65L
     const twoBhk = ok({ spaces: ['completeHome'] });
-    expect(twoBhk.min).toBeGreaterThanOrEqual(3_50_000);
-    expect(twoBhk.max).toBeLessThanOrEqual(7_00_000);
+    expect([twoBhk.min, twoBhk.max]).toEqual([3_10_000, 6_65_000]);
     // 3BHK Premium full home: site says ₹7L – ₹12L (low end follows the ₹4.16L Essential start)
     const threeBhk = ok({ configuration: '3bhk', finish: 'premium', spaces: ['completeHome'] });
     expect(threeBhk.min).toBeGreaterThanOrEqual(5_50_000);
     expect(threeBhk.max).toBeLessThanOrEqual(19_00_000);
+  });
+  it('keeps every size and finish in order (bigger home or finish never cheaper)', () => {
+    const sizes = ['1bhk', '2bhk', '3bhk', '4bhk', '4bhk-plus'] as const;
+    const fin = ['essential', 'premium', 'luxury'] as const;
+    for (const f of fin) for (let i = 1; i < sizes.length; i++) {
+      const a = ok({ configuration: sizes[i - 1], finish: f, spaces: ['completeHome'] });
+      const b = ok({ configuration: sizes[i], finish: f, spaces: ['completeHome'] });
+      expect(b.min).toBeGreaterThan(a.min);
+      expect(b.max).toBeGreaterThan(a.max);
+    }
+    for (const c of sizes) for (let i = 1; i < fin.length; i++) {
+      const lo = ok({ configuration: c, finish: fin[i - 1], spaces: ['completeHome'] });
+      const hi = ok({ configuration: c, finish: fin[i], spaces: ['completeHome'] });
+      expect(hi.min).toBeGreaterThan(lo.max);
+    }
   });
   it('puts 3BHK Complete Home on the client price ranges', () => {
     const r = (finish: 'essential' | 'premium' | 'luxury') => ok({ configuration: '3bhk', finish, spaces: ['completeHome'] });

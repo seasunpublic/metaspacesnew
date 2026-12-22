@@ -121,11 +121,32 @@ export const PRICING = {
      * Configurations not listed use the calculated prices.
      */
     targets: {
-      // client, 22 Dec 2026
+      // 3BHK: client, 22 Dec 2026. Other sizes: derived from 3BHK using the size ratios of the
+      // calculated prices, rounded to ₹5,000 (agreed with client to keep sizes in step).
+      '1bhk': {
+        essential: { from: 240000, to: 515000 },
+        premium: { from: 520000, to: 1075000 },
+        luxury: { from: 1095000, to: 1825000 },
+      },
+      '2bhk': {
+        essential: { from: 310000, to: 665000 },
+        premium: { from: 675000, to: 1395000 },
+        luxury: { from: 1430000, to: 2360000 },
+      },
       '3bhk': {
-        essential: { from: 416000 },
+        essential: { from: 416000, to: 899000 },
         premium: { from: 900000, to: 1890000 },
         luxury: { from: 1900000, to: 3200000 },
+      },
+      '4bhk': {
+        essential: { from: 495000, to: 1050000 },
+        premium: { from: 1070000, to: 2205000 },
+        luxury: { from: 2255000, to: 3735000 },
+      },
+      '4bhk-plus': {
+        essential: { from: 575000, to: 1215000 },
+        premium: { from: 1245000, to: 2550000 },
+        luxury: { from: 2625000, to: 4325000 },
       },
     } as Partial<Record<ConfigurationId, Partial<Record<FinishId, { from?: number; to?: number }>>>>,
   },

@@ -8,11 +8,11 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How much does 2BHK interior design cost in Bangalore?',
-    a: 'A 2BHK interior in Bangalore typically ranges from around ₹4 lakh for essential interiors to ₹8 lakh or more for a premium full-home package. The final cost depends on scope (modular kitchen, wardrobes, false ceiling, TV unit), material selection and finishes. We provide a free, transparent estimate after understanding your home and requirements.',
+    a: 'A 2BHK interior in Bangalore typically ranges from around ₹3.1 lakh for essential interiors to about ₹14 lakh for a premium full-home package. The final cost depends on scope (modular kitchen, wardrobes, false ceiling, TV unit), material selection and finishes. We provide a free, transparent estimate after understanding your home and requirements.',
   },
   {
     q: 'How much does 3BHK interior design cost in Bangalore?',
-    a: 'A 3BHK interior in Bangalore generally starts around ₹6 lakh and can go up to ₹12 lakh or more for premium, fully customized interiors. Cost varies with the number of wardrobes, kitchen size, ceiling and lighting work, and material grade. Book a free consultation for an itemized quote.',
+    a: 'A 3BHK interior in Bangalore starts from about ₹4.16 lakh for essential interiors, ₹9 lakh to ₹18.9 lakh for premium, and ₹19 lakh to ₹32 lakh for luxury full-home interiors. Cost varies with the number of wardrobes, kitchen size, ceiling and lighting work, and material grade. Book a free consultation for an itemized quote.',
   },
   {
     q: 'Do you provide modular kitchen interiors?',
