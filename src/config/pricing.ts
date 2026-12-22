@@ -52,7 +52,7 @@ export const PRICING = {
   isSample: true,
   currency: 'INR',
   /** Rounds displayed results to the nearest value (₹). */
-  roundTo: 5000,
+  roundTo: 1000,
 
   propertyTypes: {
     apartment: { label: 'Apartment', description: 'Flats in gated communities and standalone buildings.', multiplier: 1 },
@@ -114,6 +114,15 @@ export const PRICING = {
     includesFrom3Bhk: ['dining', 'poojaUnit'] as SpaceId[],
     /** Package saving vs. pricing rooms one by one. */
     packageDiscount: 0.05,
+    /**
+     * Starting price (₹) for Complete Home Interiors, Essential finish, apartment of typical
+     * size. Sets the LOW end of the package range only; the high end is unchanged. Independent
+     * houses, villas, larger carpet areas and Premium/Luxury scale up from it as usual.
+     * Leave a configuration out to use the calculated price.
+     */
+    startsFrom: {
+      '3bhk': 416000, // client, 22 Dec 2026
+    } as Partial<Record<ConfigurationId, number>>,
   },
 
   features: {

@@ -138,8 +138,23 @@ function spaceCost(space: SpaceId, configuration: ConfigurationId, areaFactor: n
   return scale(rule.range, f);
 }
 
-const roundDown = (n: number, step: number) => Math.floor(n / step) * step;
-const roundUp = (n: number, step: number) => Math.ceil(n / step) * step;
+// The small tolerance keeps exact targets (e.g. ₹4,16,000) from rounding down a whole step.
+const roundDown = (n: number, step: number) => Math.floor(n / step + 1e-9) * step;
+const roundUp = (n: number, step: number) => Math.ceil(n / step - 1e-9) * step;
+
+/**
+ * Factor applied to the LOW end of the Complete Home package so that an Essential apartment
+ * of typical size starts exactly at `completeHome.startsFrom[configuration]`. 1 when unset.
+ */
+export function completeHomeMinFactor(configuration: ConfigurationId, pricing: PricingConfig = PRICING): number {
+  const target = pricing.completeHome.startsFrom[configuration];
+  if (!target) return 1;
+  const baseMin = pricing.configurations[configuration].base[0];
+  let pkgMin = 0;
+  for (const s of completeHomeSpaces(configuration, pricing)) pkgMin += spaceCost(s, configuration, 1, 1, pricing)[0];
+  pkgMin *= 1 - pricing.completeHome.packageDiscount;
+  return pkgMin > 0 ? Math.max(0, (target - baseMin) / pkgMin) : 1;
+}
 
 export function calculateEstimate(input: EstimatorInput, pricing: PricingConfig = PRICING): EstimateOutcome {
   const errors = validateInput(input, pricing);
@@ -163,6 +178,7 @@ export function calculateEstimate(input: EstimatorInput, pricing: PricingConfig 
     let pkg: [number, number] = [0, 0];
     for (const s of bundled) pkg = add(pkg, spaceCost(s, configuration, areaFactor, pm, pricing));
     pkg = scale(pkg, 1 - pricing.completeHome.packageDiscount);
+    pkg[0] *= completeHomeMinFactor(configuration, pricing);
     lines.push({
       id: 'completeHome',
       label: pricing.spaces.completeHome.label,
@@ -243,7 +259,10 @@ export function packageSplits(input: EstimatorInput, pricing: PricingConfig = PR
     const discount = 1 - pricing.completeHome.packageDiscount;
 
     const part = (id: 'kitchen' | 'wardrobes'): [number, number] | null => {
-      if (bundled.has(id)) return scale(spaceCost(id, configuration, areaFactor, pm, pricing), discount * fm);
+      if (bundled.has(id)) {
+        const c = scale(spaceCost(id, configuration, areaFactor, pm, pricing), discount * fm);
+        return [c[0] * completeHomeMinFactor(configuration, pricing), c[1]];
+      }
       if (spaces.includes(id)) return scale(spaceCost(id, configuration, areaFactor, pm, pricing), fm);
       return null;
     };

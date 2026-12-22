@@ -1,3 +1,4 @@
+import { PRICING } from '../config/pricing';
 import { describe, expect, it } from 'vitest';
 import { calculateEstimate, completeHomeSpaces, normalizeSpaces, validateCarpetArea, type EstimatorInput } from './estimator';
 import { formatLakh } from './format';
@@ -50,17 +51,17 @@ describe('selection normalisation', () => {
 });
 
 describe('calculation', () => {
-  it('always returns min ≤ max, rounded to ₹5,000', () => {
+  it('always returns min ≤ max, rounded to PRICING.roundTo', () => {
     const r = ok({ spaces: ['kitchen', 'living', 'wardrobes'], features: ['premiumLighting', 'customFurniture'] });
     expect(r.min).toBeLessThanOrEqual(r.max);
-    expect(r.min % 5000).toBe(0);
-    expect(r.max % 5000).toBe(0);
+    expect(r.min % PRICING.roundTo).toBe(0);
+    expect(r.max % PRICING.roundTo).toBe(0);
   });
   it('sums the four cost components', () => {
     const r = ok({ finish: 'premium', features: ['wallPanelling'] });
     expect(r.lines.map((l) => l.group)).toEqual(['base', 'space', 'finish', 'feature']);
     const rawMin = r.lines.reduce((s, l) => s + l.min, 0);
-    expect(r.min).toBe(Math.floor(rawMin / 5000) * 5000);
+    expect(r.min).toBe(Math.floor(rawMin / PRICING.roundTo + 1e-9) * PRICING.roundTo);
   });
   it('Essential finish adds nothing; higher finishes cost more', () => {
     const e = ok({ finish: 'essential' });
@@ -100,10 +101,13 @@ describe('calculation', () => {
     const twoBhk = ok({ spaces: ['completeHome'] });
     expect(twoBhk.min).toBeGreaterThanOrEqual(3_50_000);
     expect(twoBhk.max).toBeLessThanOrEqual(7_00_000);
-    // 3BHK Premium full home: site says ₹7L – ₹12L
+    // 3BHK Premium full home: site says ₹7L – ₹12L (low end follows the ₹4.16L Essential start)
     const threeBhk = ok({ configuration: '3bhk', finish: 'premium', spaces: ['completeHome'] });
-    expect(threeBhk.min).toBeGreaterThanOrEqual(6_50_000);
+    expect(threeBhk.min).toBeGreaterThanOrEqual(5_50_000);
     expect(threeBhk.max).toBeLessThanOrEqual(14_00_000);
+  });
+  it('starts 3BHK Essential Complete Home at the client starting price', () => {
+    expect(ok({ configuration: '3bhk', spaces: ['completeHome'] }).min).toBe(4_16_000);
   });
   it('builds a distribution that sums to 1 and skips zero lines', () => {
     const r = ok({ spaces: ['kitchen', 'living'], features: ['turnkeyExecution'] });
