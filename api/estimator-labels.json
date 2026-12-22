@@ -1,7 +1,7 @@
 {
   "version": "2026-11-sample",
   "isSample": true,
-  "roundTo": 5000,
+  "roundTo": 1000,
   "baseLabel": "Design, site services & project management",
   "propertyTypes": {
     "apartment": "Apartment",
