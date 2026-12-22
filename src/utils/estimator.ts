@@ -143,17 +143,19 @@ const roundDown = (n: number, step: number) => Math.floor(n / step + 1e-9) * ste
 const roundUp = (n: number, step: number) => Math.ceil(n / step - 1e-9) * step;
 
 /**
- * Factor applied to the LOW end of the Complete Home package so that an Essential apartment
- * of typical size starts exactly at `completeHome.startsFrom[configuration]`. 1 when unset.
+ * Factors applied to the low and high ends of the Complete Home package so that an apartment
+ * of typical size lands exactly on `completeHome.targets[configuration][finish]`. 1 when unset.
  */
-export function completeHomeMinFactor(configuration: ConfigurationId, pricing: PricingConfig = PRICING): number {
-  const target = pricing.completeHome.startsFrom[configuration];
-  if (!target) return 1;
-  const baseMin = pricing.configurations[configuration].base[0];
-  let pkgMin = 0;
-  for (const s of completeHomeSpaces(configuration, pricing)) pkgMin += spaceCost(s, configuration, 1, 1, pricing)[0];
-  pkgMin *= 1 - pricing.completeHome.packageDiscount;
-  return pkgMin > 0 ? Math.max(0, (target - baseMin) / pkgMin) : 1;
+export function completeHomeFactors(configuration: ConfigurationId, finish: FinishId, pricing: PricingConfig = PRICING): [number, number] {
+  const t = pricing.completeHome.targets[configuration]?.[finish];
+  if (!t) return [1, 1];
+  const fm = pricing.finishes[finish].multiplier;
+  const base = pricing.configurations[configuration].base;
+  let pkg: [number, number] = [0, 0];
+  for (const s of completeHomeSpaces(configuration, pricing)) pkg = add(pkg, spaceCost(s, configuration, 1, 1, pricing));
+  pkg = scale(pkg, 1 - pricing.completeHome.packageDiscount);
+  const f = (target: number | undefined, i: 0 | 1) => (target && pkg[i] > 0 ? Math.max(0, (target / fm - base[i]) / pkg[i]) : 1);
+  return [f(t.from, 0), f(t.to, 1)];
 }
 
 export function calculateEstimate(input: EstimatorInput, pricing: PricingConfig = PRICING): EstimateOutcome {
@@ -178,7 +180,8 @@ export function calculateEstimate(input: EstimatorInput, pricing: PricingConfig 
     let pkg: [number, number] = [0, 0];
     for (const s of bundled) pkg = add(pkg, spaceCost(s, configuration, areaFactor, pm, pricing));
     pkg = scale(pkg, 1 - pricing.completeHome.packageDiscount);
-    pkg[0] *= completeHomeMinFactor(configuration, pricing);
+    const [fMin, fMax] = completeHomeFactors(configuration, input.finish!, pricing);
+    pkg = [pkg[0] * fMin, pkg[1] * fMax];
     lines.push({
       id: 'completeHome',
       label: pricing.spaces.completeHome.label,
@@ -261,7 +264,8 @@ export function packageSplits(input: EstimatorInput, pricing: PricingConfig = PR
     const part = (id: 'kitchen' | 'wardrobes'): [number, number] | null => {
       if (bundled.has(id)) {
         const c = scale(spaceCost(id, configuration, areaFactor, pm, pricing), discount * fm);
-        return [c[0] * completeHomeMinFactor(configuration, pricing), c[1]];
+        const [fMin, fMax] = completeHomeFactors(configuration, finish, pricing);
+        return [c[0] * fMin, c[1] * fMax];
       }
       if (spaces.includes(id)) return scale(spaceCost(id, configuration, areaFactor, pm, pricing), fm);
       return null;

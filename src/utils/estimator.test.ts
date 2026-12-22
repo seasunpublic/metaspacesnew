@@ -104,10 +104,13 @@ describe('calculation', () => {
     // 3BHK Premium full home: site says ₹7L – ₹12L (low end follows the ₹4.16L Essential start)
     const threeBhk = ok({ configuration: '3bhk', finish: 'premium', spaces: ['completeHome'] });
     expect(threeBhk.min).toBeGreaterThanOrEqual(5_50_000);
-    expect(threeBhk.max).toBeLessThanOrEqual(14_00_000);
+    expect(threeBhk.max).toBeLessThanOrEqual(19_00_000);
   });
-  it('starts 3BHK Essential Complete Home at the client starting price', () => {
-    expect(ok({ configuration: '3bhk', spaces: ['completeHome'] }).min).toBe(4_16_000);
+  it('puts 3BHK Complete Home on the client price ranges', () => {
+    const r = (finish: 'essential' | 'premium' | 'luxury') => ok({ configuration: '3bhk', finish, spaces: ['completeHome'] });
+    expect(r('essential').min).toBe(4_16_000);
+    expect([r('premium').min, r('premium').max]).toEqual([9_00_000, 18_90_000]);
+    expect([r('luxury').min, r('luxury').max]).toEqual([19_00_000, 32_00_000]);
   });
   it('builds a distribution that sums to 1 and skips zero lines', () => {
     const r = ok({ spaces: ['kitchen', 'living'], features: ['turnkeyExecution'] });

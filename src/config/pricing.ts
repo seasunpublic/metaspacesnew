@@ -85,7 +85,7 @@ export const PRICING = {
    */
   elite: {
     label: 'Elite Interiors',
-    from: 2200000,
+    from: 3500000, // client, 22 Dec 2026 (was ₹22 L)
     description: 'For larger budgets and fully bespoke homes — designer-led, and priced on your design.',
   },
 
@@ -115,14 +115,19 @@ export const PRICING = {
     /** Package saving vs. pricing rooms one by one. */
     packageDiscount: 0.05,
     /**
-     * Starting price (₹) for Complete Home Interiors, Essential finish, apartment of typical
-     * size. Sets the LOW end of the package range only; the high end is unchanged. Independent
-     * houses, villas, larger carpet areas and Premium/Luxury scale up from it as usual.
-     * Leave a configuration out to use the calculated price.
+     * Client price ranges (₹) for Complete Home Interiors, apartment of typical size, per finish.
+     * `from` sets the low end, `to` the high end; leave either out to use the calculated price.
+     * Independent houses, villas and larger carpet areas scale up from these as usual.
+     * Configurations not listed use the calculated prices.
      */
-    startsFrom: {
-      '3bhk': 416000, // client, 22 Dec 2026
-    } as Partial<Record<ConfigurationId, number>>,
+    targets: {
+      // client, 22 Dec 2026
+      '3bhk': {
+        essential: { from: 416000 },
+        premium: { from: 900000, to: 1890000 },
+        luxury: { from: 1900000, to: 3200000 },
+      },
+    } as Partial<Record<ConfigurationId, Partial<Record<FinishId, { from?: number; to?: number }>>>>,
   },
 
   features: {
