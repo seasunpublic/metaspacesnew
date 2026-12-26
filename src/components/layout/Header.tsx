@@ -42,23 +42,23 @@ export function Header() {
         )}
       >
         <motion.span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-accent" style={{ scaleX: progress }} />
-        <div className="shell flex h-[var(--header-h)] items-center justify-between gap-6">
+        <div className="shell flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-6">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
             {PRIMARY_NAV.map((item) => (item.children ? <ServicesMenu key={item.to} item={item} /> : <TopLink key={item.to} to={item.to} label={item.label} />))}
           </nav>
-          <div className="flex items-center gap-2 md:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3">
             <Link
               to={ESTIMATOR_PATH}
-              className="hidden h-12 items-center gap-2.5 rounded-[8px] bg-gold px-4 text-umber shadow-lift transition-colors hover:bg-gold-ink lg:inline-flex"
+              className="inline-flex h-11 shrink-0 items-center gap-2.5 rounded-[8px] bg-gold px-2.5 text-umber shadow-lift transition-colors hover:bg-gold-ink sm:px-4 lg:h-12"
             >
-              <span className="relative flex h-2 w-2" aria-hidden>
+              <span className="relative hidden h-2 w-2 sm:flex" aria-hidden>
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
               <span className="flex flex-col leading-tight">
-                <span className="text-[14px] font-bold">Get Free Estimate</span>
-                <span className="text-[11.5px] font-semibold opacity-80">in 60 Seconds</span>
+                <span className="whitespace-nowrap text-[12.5px] font-bold sm:text-[14px]"><span className="max-[359px]:hidden">Get </span>Free Estimate</span>
+                <span className="whitespace-nowrap text-[10.5px] font-semibold opacity-80 sm:text-[11.5px]">in 60 Seconds</span>
               </span>
             </Link>
             <a href={telUrl} data-placement="header" className="hidden items-center gap-2 px-2 text-[14px] font-semibold text-ink hover:text-accent-ink md:inline-flex xl:hidden 2xl:inline-flex" aria-label={`Call ${SITE.phoneDisplay}`}>
