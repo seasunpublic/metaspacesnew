@@ -10,7 +10,7 @@ export const SITE = {
   phoneShort: '86180 08947',
   phoneE164: '+918618008947',
   whatsappNumber: '918618008947',
-  email: 'crm@metaspaces.in',
+  email: 'info@metaspaces.in',
   address: {
     street: 'Adorno Arcade, Adorno Bhavan Road, TC Palya, Krishnarajapuram, Kithiganur',
     short: 'Adorno Arcade, Adorno Bhavan Road, TC Palya, Krishnarajapuram, Bengaluru 560036',

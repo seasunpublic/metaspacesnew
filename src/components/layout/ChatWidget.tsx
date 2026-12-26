@@ -15,7 +15,7 @@ import { cn } from '../../utils/cn';
 /**
  * Live-chat style helper (bottom-right). Greets the visitor, offers quick topics, takes a
  * call-back request through the normal lead backend (email + CRM log, Meta "Lead"), and
- * hands off to WhatsApp for a real-time conversation. "We're online" only shows during
+ * hands off to WhatsApp for a real-time conversation. A WhatsApp button sits above the chat bubble. "We're online" only shows during
  * business hours (SITE.hours, India time).
  */
 
@@ -207,6 +207,19 @@ export function ChatWidget({ raised }: { raised?: boolean }) {
             </motion.div>
           )}
         </AnimatePresence>
+        <div className="flex flex-col items-center gap-3">
+        {!open && (
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-placement="floating"
+            aria-label="Chat with Metaspaces on WhatsApp"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-[#1f8f57] text-white shadow-[0_10px_30px_-8px_rgba(20,80,50,0.6)] transition-transform hover:scale-105"
+          >
+            <WhatsAppIcon className="h-7 w-7" />
+          </a>
+        )}
         <button
           type="button"
           onClick={() => (open ? setOpen(false) : openChat('button'))}
@@ -217,6 +230,7 @@ export function ChatWidget({ raised }: { raised?: boolean }) {
           {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-7 w-7" />}
           {!open && online && <span aria-hidden className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#3ddc84]" />}
         </button>
+        </div>
       </div>
     </div>
   );
