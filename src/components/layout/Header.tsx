@@ -60,13 +60,16 @@ export function Header() {
           <div className="flex items-center gap-2 md:gap-3">
             <Link
               to={ESTIMATOR_PATH}
-              className="hidden h-10 items-center gap-2 rounded-[8px] bg-gold px-4 text-[14px] font-bold text-umber shadow-lift transition-colors hover:bg-gold-ink lg:inline-flex"
+              className="hidden h-12 items-center gap-2.5 rounded-[8px] bg-gold px-4 text-umber shadow-lift transition-colors hover:bg-gold-ink lg:inline-flex"
             >
               <span className="relative flex h-2 w-2" aria-hidden>
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              Get Free Estimate
+              <span className="flex flex-col leading-tight">
+                <span className="text-[14px] font-bold">Get Free Estimate</span>
+                <span className="text-[11.5px] font-semibold opacity-80">in 60 Seconds</span>
+              </span>
             </Link>
             <a href={telUrl} data-placement="header" className="hidden items-center gap-2 px-2 text-[14px] font-semibold text-ink hover:text-accent-ink md:inline-flex xl:hidden 2xl:inline-flex" aria-label={`Call ${SITE.phoneDisplay}`}>
               <Phone className="h-4 w-4" aria-hidden />
