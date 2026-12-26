@@ -39,16 +39,24 @@ interface OptionProps {
   disabled?: boolean;
   className?: string;
   title?: string;
+  /** Brand-yellow tile that stands out from the rest (used for Complete Home Interiors). */
+  highlight?: boolean;
 }
 
 /** Outlined rectangular choice button (filled when selected) on a real radio/checkbox. */
-export function Option({ type, name, value, checked, onChange, children, sub, disabled, className, title }: OptionProps) {
+export function Option({ type, name, value, checked, onChange, children, sub, disabled, className, title, highlight }: OptionProps) {
   return (
     <label
       title={title}
       className={cn(
         'flex min-h-[48px] cursor-pointer select-none flex-col items-center justify-center rounded-[8px] border px-2 py-1.5 text-center leading-tight transition-colors duration-150',
-        checked ? 'border-accent bg-accent text-white' : disabled ? 'border-line bg-sand/50 text-muted/60' : 'border-accent/70 bg-white text-accent-ink hover:bg-accent-soft/40',
+        highlight
+          ? checked
+            ? 'border-accent bg-accent text-white ring-2 ring-gold ring-offset-1'
+            : 'border-gold-ink bg-gold text-umber shadow-sm hover:bg-gold-ink'
+          : checked
+            ? 'border-accent bg-accent text-white'
+            : disabled ? 'border-line bg-sand/50 text-muted/60' : 'border-accent/70 bg-white text-accent-ink hover:bg-accent-soft/40',
         disabled && 'cursor-default',
         'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
         className,
@@ -56,7 +64,7 @@ export function Option({ type, name, value, checked, onChange, children, sub, di
     >
       <input type={type} name={name} value={value} checked={checked} disabled={disabled} onChange={onChange} className="sr-only" />
       <span className="text-[14.5px] font-semibold">{children}</span>
-      {sub && <span className={cn('mt-0.5 text-[11.5px] font-medium', checked ? 'text-white/80' : 'text-muted')}>{sub}</span>}
+      {sub && <span className={cn('mt-0.5 text-[11.5px] font-medium', checked ? 'text-white/80' : highlight ? 'text-umber/80' : 'text-muted')}>{sub}</span>}
     </label>
   );
 }
@@ -124,18 +132,19 @@ export function SpacesStep({ input, dispatch, error }: StepProps) {
   return (
     <fieldset aria-describedby={error ? 'err-spaces' : undefined}>
       <StepQuestion step={3} />
-      <Option
-        type="checkbox"
-        name="spaces"
-        value="completeHome"
-        checked={complete}
-        onChange={() => dispatch({ type: 'toggleSpace', value: 'completeHome' })}
-        sub={`All core rooms as one package · save ${Math.round(PRICING.completeHome.packageDiscount * 100)}%`}
-        className="min-h-[52px] w-full"
-      >
-        {PRICING.spaces.completeHome.label}
-      </Option>
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        <Option
+          type="checkbox"
+          name="spaces"
+          value="completeHome"
+          checked={complete}
+          onChange={() => dispatch({ type: 'toggleSpace', value: 'completeHome' })}
+          sub={`All rooms · save ${Math.round(PRICING.completeHome.packageDiscount * 100)}%`}
+          highlight
+          className="min-h-[40px] [&>span:first-of-type]:text-[13.5px] [&>span:first-of-type]:font-bold"
+        >
+          {PRICING.spaces.completeHome.label}
+        </Option>
         {ids.map((id) => {
           const available = isSpaceAvailable(id, cfg) && (!cfg || spaceQuantity(id, cfg) > 0);
           const inPackage = bundled.has(id);
