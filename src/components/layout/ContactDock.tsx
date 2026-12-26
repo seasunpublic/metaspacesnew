@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Calculator, Phone } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { whatsappUrl, telUrl } from '../../services/whatsapp';
 import { CONSULTATION_PATH, ESTIMATOR_PATH } from '../../data/navigation';
+import { ChatWidget } from './ChatWidget';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { cn } from '../../utils/cn';
 
 /**
  * Persistent contact options:
- *  - Desktop/tablet: floating WhatsApp button (bottom-right).
+ *  - All screens: live-chat bubble (bottom-right) with call-back form and WhatsApp hand-off.
  *  - Mobile: sticky bottom bar with Call · WhatsApp · Estimate · Consultation,
  *    shown once the visitor scrolls past the first screen.
  */
@@ -27,23 +27,8 @@ export function ContactDock() {
 
   return (
     <>
-      <motion.a
-        href={whatsappUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-placement="floating"
-        aria-label="Chat with Metaspaces on WhatsApp"
-        initial={false}
-        animate={{ scale: visible ? 1 : 0.9, opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.35 }}
-        className={cn(
-          'fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#1f8f57] text-white shadow-soft transition-transform hover:scale-105 md:inline-flex',
-          !visible && 'pointer-events-none',
-        )}
-        tabIndex={visible ? 0 : -1}
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-      </motion.a>
+      {/* Live chat (replaces the floating WhatsApp button; WhatsApp is inside the chat). */}
+      <ChatWidget raised={visible && !onEstimator} />
 
       {/* The estimator has its own sticky step bar on mobile, so the dock steps aside there. */}
       {!onEstimator && <nav

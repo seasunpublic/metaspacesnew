@@ -13,7 +13,7 @@ const DELAY_MS = 4000;
 const SKIP = [ESTIMATOR_PATH, CONSULTATION_PATH, '/contact.html', '/privacy-policy.html', '/terms-and-conditions.html'];
 
 /**
- * "Get your free estimate in 30 seconds!" popup, shown once per visit a few seconds after
+ * "Get your free estimate in 60 seconds!" popup, shown once per visit a few seconds after
  * the first page opens. Picking a home size opens the estimator with it pre-selected.
  */
 export function EstimatePopup() {
@@ -88,7 +88,7 @@ export function EstimatePopup() {
             <div className="px-6 pb-6 pt-5 text-center sm:px-8">
               <h2 id="estimate-popup-title" className="font-display text-[clamp(1.35rem,1.2rem+0.8vw,1.6rem)] font-semibold leading-tight">
                 Get your free estimate in{' '}
-                <span className="whitespace-nowrap bg-[linear-gradient(transparent_60%,rgb(var(--rgb-gold))_60%)] px-0.5">30 seconds!</span>
+                <span className="whitespace-nowrap bg-[linear-gradient(transparent_60%,rgb(var(--rgb-gold))_60%)] px-0.5">60 seconds!</span>
               </h2>
               <p className="mt-2 text-[14.5px] text-muted">Pick your home size to start — it's free and takes a few taps.</p>
               <ul className="mt-5 grid grid-cols-5 gap-2">

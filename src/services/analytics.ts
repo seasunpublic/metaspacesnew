@@ -23,7 +23,9 @@ export type AnalyticsEvent =
   | 'estimate_popup_click'
   | 'whatsapp_click'
   | 'phone_click'
-  | 'email_click';
+  | 'email_click'
+  | 'chat_open'
+  | 'chat_topic';
 
 type Params = Record<string, string | number | boolean | undefined>;
 
@@ -57,6 +59,7 @@ const META_CUSTOM: Partial<Record<AnalyticsEvent, string>> = {
   estimator_start: 'EstimatorStart',
   estimator_step: 'EstimatorStep',
   estimator_form_error: 'EstimatorFormError',
+  chat_open: 'ChatOpen',
 };
 
 /**
