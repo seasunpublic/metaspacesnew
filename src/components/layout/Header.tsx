@@ -12,23 +12,15 @@ import { MobileNav } from './MobileNav';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
-  // Smart header: slides away while reading downwards, returns as soon as you scroll up.
+  // The header stays fixed at the top while scrolling (client, Dec 2026); it only gains a
+  // border and shadow once the page has moved.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 12);
-      if (y < 160) setHidden(false);
-      else if (y > last + 6) setHidden(true);
-      else if (y < last - 6) setHidden(false);
-      last = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -36,7 +28,6 @@ export function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
-    setHidden(false);
   }, [pathname]);
 
   return (
@@ -48,13 +39,12 @@ export function Header() {
         className={cn(
           'sticky top-0 z-50 transition-[background-color,box-shadow,border-color,transform] duration-500 ease-studio focus-within:translate-y-0',
           scrolled ? 'border-b border-line bg-canvas/90 shadow-[0_8px_30px_-24px_rgba(41,37,31,0.5)] backdrop-blur-md' : 'border-b border-transparent bg-canvas',
-          hidden && !menuOpen && '-translate-y-full',
         )}
       >
         <motion.span aria-hidden className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-accent" style={{ scaleX: progress }} />
         <div className="shell flex h-[var(--header-h)] items-center justify-between gap-6">
           <Logo />
-          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex" onMouseEnter={() => setHidden(false)}>
+          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
             {PRIMARY_NAV.map((item) => (item.children ? <ServicesMenu key={item.to} item={item} /> : <TopLink key={item.to} to={item.to} label={item.label} />))}
           </nav>
           <div className="flex items-center gap-2 md:gap-3">
