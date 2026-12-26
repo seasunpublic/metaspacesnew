@@ -6,7 +6,7 @@
  */
 return [
     // Where new enquiries and estimator leads are emailed (every form on the site).
-    // Several addresses: separate with commas, e.g. 'seasun.public@gmail.com, info@metaspaces.in'.
+    // Several addresses: separate with commas, e.g. 'seasun.public@gmail.com, crm@metaspaces.in'.
     'notify_email' => 'seasun.public@gmail.com',
     // Must be a mailbox on your own domain for good deliverability on Hostinger.
     'mail_from' => 'Metaspaces Website <no-reply@metaspaces.in>',
@@ -27,7 +27,7 @@ return [
     // Business details used in the customer email footer.
     'site' => [
         'url' => 'https://metaspaces.in',
-        'email' => 'info@metaspaces.in',
+        'email' => 'crm@metaspaces.in',
         'phone' => '+91 86180 08947',
         'whatsapp' => '918618008947',
         'address' => 'Adorno Arcade, Adorno Bhavan Road, TC Palya, Krishnarajapuram, Bengaluru 560036',

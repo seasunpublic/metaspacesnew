@@ -88,7 +88,7 @@ export const PAGES = {
   contact: {
     path: '/contact.html',
     title: 'Contact Metaspaces | Home Interior Designers in Bangalore',
-    description: 'Contact Metaspaces for premium home interiors in Bangalore. Call +91 86180 08947, email info@metaspaces.in, or visit our studio. Book a free consultation today.',
+    description: 'Contact Metaspaces for premium home interiors in Bangalore. Call +91 86180 08947, email crm@metaspaces.in, or visit our studio. Book a free consultation today.',
     priority: 0.8,
   },
   consultation: {
